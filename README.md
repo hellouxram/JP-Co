@@ -37,7 +37,7 @@ Open the page's `index.html` and edit the text directly. Keep these in mind:
 - **Keep internal links ending in `/`** (for example `/services/`). This avoids a redirect on GitHub Pages.
 - **After adding or removing a page,** update `sitemap.xml`.
 
-Brand colours are navy `#0B1F3B`, gold `#D4B483`, ivory `#F8F5EB`, slate `#5B6470`, ink `#172337` and border `#D9DDE3`. Don't use gold for text on light backgrounds; it doesn't meet contrast requirements.
+Brand colours (light): background `#F7F3EF`, surface `#FFFFFF`, navy/foreground `#071A2D`, text secondary `#5B6470`, gold `#D09830`, gold highlight `#F8D888`, gold soft `#E8D0B0`, gold text `#95651A`, border `#E5DED5`. Dark surfaces: background `#031323`, surface `#081E35`, text secondary `#B9C7D6`, border `#243C56`. Tokens live at the end of `site/css/site.css`. On light backgrounds use gold text `#95651A`, not `#D09830`, for contrast.
 
 ## SEO, AEO and GEO
 
