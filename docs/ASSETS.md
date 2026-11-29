@@ -40,3 +40,10 @@ All brand images on the site are now generated from the founder's final logo kit
 | `og-image-1200x630.png` | `JP & Co. Luxury Tech Banner.png` | Scaled to 1200 wide on a blurred extension of itself |
 
 The kit is still raster (PNG). A vector master (SVG) is still recommended for print and very large sizes.
+
+## Homepage hero video (Nov 2026)
+
+| File | Source | Use |
+| --- | --- | --- |
+| `site/assets/hero/jp-co-hero-wave-1080p.mp4` | `JP_Co_Smooth_Hero_Wave_1080p.mp4`, unchanged (H.264, 1920×1080, 30 fps, 12 s loop, no audio, ~2 MB, moov at start) | Full-width homepage hero background: autoplay, muted, loop, playsinline, `object-fit: cover` |
+| `site/assets/hero/jp-co-hero-wave-poster.webp` / `.jpg` | Supplied poster PNG, converted | Video poster while loading, and the static background for `prefers-reduced-motion` |

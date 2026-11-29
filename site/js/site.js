@@ -458,5 +458,29 @@
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 
+  /* ------------------------------------------------------------------
+     7. Homepage hero video
+     Reduced motion: stop the video and show the poster (set in CSS).
+     Otherwise make sure it plays, and resume if the browser pauses it.
+     ------------------------------------------------------------------ */
+  var heroVideo = document.querySelector('.hero-video');
+  if (heroVideo) {
+    var syncHeroVideo = function () {
+      if (reduceMotion.matches) {
+        heroVideo.pause();
+        heroVideo.removeAttribute('autoplay');
+      } else {
+        heroVideo.muted = true;
+        var played = heroVideo.play();
+        if (played && played.catch) played.catch(function () {});
+      }
+    };
+    syncHeroVideo();
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncHeroVideo);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) syncHeroVideo();
+    });
+  }
+
   updateHeader();
 })();
