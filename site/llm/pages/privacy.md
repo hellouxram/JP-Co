@@ -22,7 +22,7 @@ How JP & Co. handles the personal information you share with us through this web
 
 JP & Co. Technologies is a founder-led technology business based in Hyderabad, Telangana, India, led by Lakshmi Narayana (Ram), CEO & Founder. In this policy, “we”, “us” and “our” mean JP & Co. Technologies (JP & Co.).
 
-We decide why and how the personal information described here is used, which makes us the Data Fiduciary for it under India’s Digital Personal Data Protection Act, 2023. You can reach us at [ram@jpandcotech.com](mailto:ram@jpandcotech.com) or [9573319095](tel:+919573319095).
+We decide why and how the personal information described here is used, which makes us the Data Fiduciary for it under India’s Digital Personal Data Protection Act, 2023. You can reach us at [ram@jpandcotech.com](mailto:ram@jpandcotech.com) or [+91 95733 19095](tel:+919573319095).
 
 ## What we collect
 
@@ -107,4 +107,4 @@ JP & Co. Technologies, Hyderabad, Telangana, India
 
 Email: [ram@jpandcotech.com](mailto:ram@jpandcotech.com)
 
-Phone: [9573319095](tel:+919573319095)
+Phone: [+91 95733 19095](tel:+919573319095)

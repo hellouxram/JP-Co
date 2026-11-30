@@ -126,7 +126,7 @@ Client work today; proprietary B2B SaaS products over time
 
 **Contact**
 
-ram@jpandcotech.com · 9573319095
+ram@jpandcotech.com · +91 95733 19095
 
 ## Our values
 

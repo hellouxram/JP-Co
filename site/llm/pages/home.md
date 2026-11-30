@@ -106,7 +106,7 @@ Not yet. Today JP & Co. works with businesses on client projects. Over time it p
 
 ### How do I start a project with JP & Co.?
 
-Every project starts with a scoping call. Email ram@jpandcotech.com, call 9573319095 or use the enquiry form on the Contact page. If the project is a good fit, JP & Co. follows up with a written outline of scope and next steps.
+Every project starts with a scoping call. Email ram@jpandcotech.com, call +91 95733 19095 or use the enquiry form on the Contact page. If the project is a good fit, JP & Co. follows up with a written outline of scope and next steps.
 
 ## Start a project with a scoping call. Tell us what you need and we will reply.
 

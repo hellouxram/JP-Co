@@ -28,7 +28,7 @@ Contact Lakshmi Narayana (Ram), CEO & Founder. JP & Co. Technologies is based in
 
 **Phone**
 
-[9573319095](tel:+919573319095)
+[+91 95733 19095](tel:+919573319095)
 
 **Website**
 

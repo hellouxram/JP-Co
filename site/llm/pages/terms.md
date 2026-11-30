@@ -91,4 +91,4 @@ JP & Co. Technologies, Hyderabad, Telangana, India
 
 Email: [ram@jpandcotech.com](mailto:ram@jpandcotech.com)
 
-Phone: [9573319095](tel:+919573319095)
+Phone: [+91 95733 19095](tel:+919573319095)

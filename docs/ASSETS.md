@@ -47,3 +47,10 @@ The kit is still raster (PNG). A vector master (SVG) is still recommended for pr
 | --- | --- | --- |
 | `site/assets/hero/jp-co-hero-wave-1080p.mp4` | `JP_Co_Smooth_Hero_Wave_1080p.mp4`, unchanged (H.264, 1920×1080, 30 fps, 12 s loop, no audio, ~2 MB, moov at start) | Full-width homepage hero background: autoplay, muted, loop, playsinline, `object-fit: cover` |
 | `site/assets/hero/jp-co-hero-wave-poster.webp` / `.jpg` | Supplied poster PNG, converted | Video poster while loading, and the static background for `prefers-reduced-motion` |
+
+## Brand Guidelines v5.0 (30 Nov 2026)
+
+- `brand-source/v5/` holds the v5 guidelines (.docx), the website brief (.md) and the logo/palette reference PNGs. They are not published.
+- `site/assets/hero/JP_Co_Hero_Wave_Poster.png` is the v5 poster master, byte-identical to the kit file. `jp-co-hero-wave-poster.webp` is a WebP copy of the same image for faster loading; browsers without WebP get the PNG.
+- `site/assets/hero/jp-co-hero-wave-1080p.mp4` is byte-identical to the kit's `JP_Co_Smooth_Hero_Wave_1080p.mp4` (checked with `cmp`); it keeps its existing name.
+- The header uses the existing trimmed lockups (navy wordmark on light, ivory on dark) cut from the approved banner. The kit's logo PNGs have baked-in backgrounds and are kept as references only, as the brief advises.
