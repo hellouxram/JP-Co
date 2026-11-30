@@ -3,7 +3,6 @@
  *
  * Every page is complete HTML; this file adds progressive enhancements only:
  *   Header        hairline once the page scrolls
- *   ThemeToggle   light/dark switch, stored choice, follows the system otherwise
  *   MobileNav     accessible full-screen menu
  *   HeroMedia     original wave video over the static poster, when motion is allowed
  *   MotionControl visible pause/play button for the hero video
@@ -16,9 +15,7 @@
 (function () {
   'use strict';
 
-  var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   /* ---------------------------------------------------------------- Header */
   var header = document.querySelector('.site-header');
@@ -26,32 +23,6 @@
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8 || isMenuOpen());
   }
   window.addEventListener('scroll', updateHeader, { passive: true });
-
-  /* ----------------------------------------------------------- ThemeToggle */
-  var THEME_KEY = 'jp-theme';
-  function storedTheme() {
-    try { var v = localStorage.getItem(THEME_KEY); return v === 'light' || v === 'dark' ? v : null; } catch (_) { return null; }
-  }
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
-    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
-      var next = theme === 'dark' ? 'light' : 'dark';
-      btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
-      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      btn.title = 'Switch to ' + next + ' theme';
-    });
-  }
-  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
-  document.querySelectorAll('.theme-toggle').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (_) { /* storage unavailable: choice lasts for this page */ }
-    });
-  });
-  systemDark.addEventListener('change', function (e) {
-    if (!storedTheme()) applyTheme(e.matches ? 'dark' : 'light');
-  });
 
   /* ------------------------------------------------------------- MobileNav */
   var menuBtn = document.querySelector('.menu-toggle');

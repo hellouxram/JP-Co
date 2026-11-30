@@ -18,8 +18,8 @@ site/                        ← everything in here is published
 ├─ contact/index.html        Contact (Formspree enquiry form)
 ├─ privacy/, terms/          Privacy Policy and Terms of Service
 ├─ 404.html                  Not-found page (noindex)
-├─ css/styles.css            All styles: v5 tokens, light/dark themes, components
-├─ js/main.js                Header, theme toggle, mobile menu, hero video, pause control, contact form, footer year
+├─ css/styles.css            All styles: v5 light tokens and components
+├─ js/main.js                Header, mobile menu, hero video, pause control, contact form, footer year
 ├─ fonts/                    Self-hosted Inter + Playfair Display (font-display: swap)
 ├─ assets/hero/              Original wave video (MP4), poster (PNG master + WebP copy)
 ├─ assets/brand/             Logo lockups (on light, on dark) and gold monogram
@@ -30,12 +30,12 @@ docs/ASSETS.md               How the logo and hero files were derived
 .github/workflows/deploy.yml Publishes /site to GitHub Pages on every push to main
 ```
 
-## Themes
+## Colours
 
-- Colours are native CSS custom properties at the top of `css/styles.css`: `--bg`, `--surface`, `--raised`, `--text`, `--muted`, `--border`, `--control-border`, `--accent`, `--gold`, `--cta`, `--cta-text`, `--focus`, with values from the v5 token table for light and dark.
-- A small inline script in every page `<head>` sets `data-theme` before first paint: the visitor's saved choice (`localStorage` key `jp-theme`) or, if none, the system setting. The header button switches and saves the theme; without a saved choice the site follows system changes.
-- The hero and the footer stay dark (midnight/navy) in both themes, as the guidelines recommend. Only the content below the hero changes.
+- The site uses the v5 light theme only. Colours are native CSS custom properties at the top of `css/styles.css` (`--bg`, `--surface`, `--raised`, `--text`, `--muted`, `--border`, `--control-border`, `--accent`, `--gold`, `--cta`, `--cta-text`, `--focus`), with values from the v5 token table.
+- The hero and the footer use the brand midnight navy, as the guidelines recommend.
 - Small gold text on light backgrounds uses `--accent` (`#876022`), never the decorative gold.
+- The v5 dark-theme values are in the brand brief (`brand-source/v5/`) if a dark theme is wanted later.
 
 ## Hero video
 
@@ -69,7 +69,7 @@ Every push to `main` publishes `site/` through GitHub Actions. The custom domain
 ## Launch checklist
 
 - [x] Semantic HTML, one `<h1>` per page, skip link, visible focus rings, labelled form fields with inline errors
-- [x] Light and dark themes, saved choice, no flash of the wrong theme
+- [x] v5 light theme with CSS custom properties
 - [x] Hero video with poster fallback, reduced-motion and data-saver handling, pause control, offscreen pause
 - [x] Responsive at 1440, 1024, 820, 390 and 320 px with no horizontal scroll
 - [x] Unique titles, descriptions, canonical URLs, JSON-LD, sitemap.xml, robots.txt, llms.txt

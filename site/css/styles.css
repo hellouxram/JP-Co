@@ -15,14 +15,12 @@
 @font-face{font-family:Playfair Display Variable;font-style:italic;font-display:swap;font-weight:400 900;src:url(/fonts/playfair-display-latin-wght-italic-DmbndNpe.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* ==========================================================================
    JP & Co. Technologies — site styles (Brand Guidelines v5.0)
-   Plain CSS. Light and dark themes via native custom properties on
-   <html data-theme="light|dark">, set before first paint by an inline
-   script in each page head. The hero stays dark in both themes.
+   Plain CSS, light theme only. Colours are native custom properties;
+   the hero and footer use the brand midnight navy.
    ========================================================================== */
 
-/* ---------- 1. Theme tokens ---------- */
-:root,
-[data-theme="light"] {
+/* ---------- 1. Colour tokens (v5 light) ---------- */
+:root {
   color-scheme: light;
   --bg: #FFFFFF;
   --surface: #F8F5EB;
@@ -40,34 +38,11 @@
   --error: #9B1C1C;
   --error-bg: #FDF2F2;
   --shadow: 0 1px 2px rgb(11 31 59 / .04), 0 12px 32px -20px rgb(11 31 59 / .28);
-  --logo-light-display: block;
-  --logo-dark-display: none;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #041229;
-  --surface: #0B1F3B;
-  --raised: #132B49;
-  --text: #F8F5EB;
-  --muted: #B8C3D0;
-  --border: #2C4159;
-  --control-border: #71859D;
-  --accent: #D4B483;
-  --gold: #D4B483;
-  --cta: #D4B483;
-  --cta-text: #041229;
-  --cta-hover: #E2C89C;
-  --focus: #F3D79B;
-  --error: #F4A5A5;
-  --error-bg: #2A1620;
-  --shadow: 0 1px 2px rgb(0 0 0 / .2), 0 16px 36px -22px rgb(0 0 0 / .7);
-  --logo-light-display: none;
-  --logo-dark-display: block;
-}
 
 :root {
-  /* Hero-only values (same in both themes) */
+  /* Hero and footer values */
   --hero-bg: #001530;
   --hero-text: #F8F5EB;
   --hero-muted: #D3DFEA;
@@ -200,8 +175,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; padding: 6px 0; flex: none; }
 .brand img { height: 40px; width: auto; }
-.brand .logo-for-light { display: var(--logo-light-display); }
-.brand .logo-for-dark { display: var(--logo-dark-display); }
 
 .primary-nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .primary-nav a {
@@ -224,9 +197,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .icon-btn:hover { border-color: var(--control-border); background: var(--surface); }
 .icon-btn svg { width: 20px; height: 20px; }
-.theme-toggle .icon-sun { display: none; }
-[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .header-cta { display: none; }
 .menu-toggle .icon-close { display: none; }
 .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
@@ -447,7 +417,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .band-dark .card { background: #0B1F3B; border-color: #2C4159; }
 .band-dark .card h3 { color: var(--hero-text); }
 .band-dark .card p { color: #B8C3D0; }
-[data-theme="dark"] .band-dark { background: var(--surface); }
 
 /* Closing call to action */
 .cta-section { padding-block: var(--section); background: var(--surface); }
@@ -517,9 +486,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .form-done h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .form-done p { margin-top: 14px; color: var(--muted); }
 
-/* ---------- 11. Footer (navy in both themes) ---------- */
+/* ---------- 11. Footer (navy) ---------- */
 .site-footer { background: var(--navy-deep); color: var(--hero-text); }
-[data-theme="dark"] .site-footer { background: #020B1A; border-top: 1px solid var(--border); }
 .footer-top { display: grid; gap: 48px 32px; padding-block: clamp(56px, 7vw, 88px); }
 @media (min-width: 1024px) { .footer-top { grid-template-columns: 5fr 2fr 3fr 3fr; } }
 .footer-brand img { height: 56px; width: auto; }
