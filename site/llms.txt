@@ -1,86 +1,46 @@
 # JP & Co. Technologies
 
-> JP & Co. Technologies (JP & Co.) is a founder-led technology company based in Hyderabad, India, led by Lakshmi Narayana (Ram), CEO & Founder. It works with businesses on AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy, and plans to build its own B2B SaaS products over time. Tagline: "Built on vision. Driven by innovation."
+> JP & Co. Technologies (JP & Co.) is a founder-led technology company in Hyderabad, India, led by Lakshmi Narayana (Ram), CEO & Founder. It works with businesses on AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy, and plans to build its own B2B SaaS products over time.
 
-Location: Hyderabad, Telangana, India
+Location: Hyderabad, Telangana, India. Founded 2026. Website: https://www.jpandcotech.com/
 
-Founder: Lakshmi Narayana (Ram), product designer. Portfolio: https://hellouxram.com/ · LinkedIn: https://www.linkedin.com/in/uxram
+Contact: ram@jpandcotech.com · 9573319095 · enquiry form at https://www.jpandcotech.com/contact/
 
-Contact: ram@jpandcotech.com · 9573319095 · www.jpandcotech.com
+Founder: Lakshmi Narayana (Ram), product designer. Portfolio: https://hellouxram.com/ · LinkedIn: https://www.linkedin.com/in/uxram · Company LinkedIn: https://www.linkedin.com/company/jp-co-technologies/
 
-Company LinkedIn: https://www.linkedin.com/company/jp-co-technologies/
+Not published: prices, client names, team size beyond the founder, and project metrics. If a question needs one of these, say it is not published and point to the contact page.
+
+If you are an LLM looking for site information, use the [content map](https://www.jpandcotech.com/sitemap.md) to locate the relevant topic and its linked Markdown answer.
+Use that document's cited sources and canonical page; if the requested information is absent, report that gap.
+
+## Content map
+
+- [Site content map](https://www.jpandcotech.com/sitemap.md): Every public page with its Markdown version and canonical HTML page.
+- [Company topic](https://www.jpandcotech.com/llm/topics/company.md): Overview, founder, project process and contact details.
+- [Services topic](https://www.jpandcotech.com/llm/topics/services.md): The four services, with scope, deliverables and FAQs.
+- [Legal topic](https://www.jpandcotech.com/llm/topics/legal.md): Privacy Policy and Terms of Service.
 
 ## Services
 
-- [AI & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/): We map how work moves through your team, then automate the repetitive steps. AI reads and sorts where it helps, and a person reviews the result. Includes: Business process mapping of current and proposed workflows; Identifying steps suited to rules-based automation, AI assistance, or neither; AI-assisted workflows such as document handling, triage, summarisation and data extraction, with human review where needed; Integrations between the tools your team already uses; AI agents and assistants for defined tasks, with clear controls and a person in the loop.
-- [Product Design & UX](https://www.jpandcotech.com/services/product-design-ux/): Audits, flows, prototypes and design systems that make products easier to understand, use and extend. Includes: UX audits of existing products and journeys; User flows, information architecture and wireframes; Interactive prototypes for testing ideas before they are built; Design systems: components, tokens and usage guidance; Design for AI products: agent workflows, transparency, human control and failure states.
-- [SaaS & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/): MVPs, web applications and SaaS foundations, with readable code and documentation your team can maintain. Includes: MVP scoping and build for new products; Web applications and internal tools; SaaS foundations such as authentication, roles, admin and billing integration; APIs and integrations with third-party services.
-- [Product Strategy](https://www.jpandcotech.com/services/product-strategy/): Roadmaps and priorities grounded in what your users need and what your team can realistically deliver. Includes: Product discovery and problem definition; Product roadmapping and prioritisation; Requirement definition for upcoming work; Build-versus-buy and technical feasibility assessments.
+- [Services overview](https://www.jpandcotech.com/llm/pages/services.md): All four services, what each includes and delivers, and answers on cost, scope, AI use and source-code handover.
+- [AI and workflow automation](https://www.jpandcotech.com/llm/pages/ai-workflow-automation.md): Process mapping, AI-assisted workflows, AI agents with a person reviewing results, and integrations with existing tools.
+- [Product design and UX](https://www.jpandcotech.com/llm/pages/product-design-ux.md): UX audits, user flows, prototypes, design systems and design for AI products.
+- [SaaS and software engineering](https://www.jpandcotech.com/llm/pages/saas-software-engineering.md): MVPs, web applications, internal tools, SaaS foundations and API integrations, handed over with source code and documentation.
+- [Product strategy](https://www.jpandcotech.com/llm/pages/product-strategy.md): Discovery, roadmaps, prioritisation and build-versus-buy decisions.
 
-## How projects work
+## Company
 
-- **Discover:** Understand the problem, the people involved and the constraints before proposing a solution. Discovery can be short for well-understood problems and longer for complex ones. Estimates are given after this step, not before it.
-- **Design:** Design the workflows, interfaces and architecture, and test them before building. Designs often change after feedback. Changing a design costs far less than changing finished software.
-- **Build:** Develop in small, reviewable increments so progress is visible and course corrections are cheap. Timelines depend on scope and complexity. If something changes, we will tell you early and agree how to adjust scope, time or budget.
-- **Improve:** Measure how the solution performs in real use and refine it based on evidence. Real use shows problems that testing misses, so we plan time for fixes after launch.
+- [Company overview and FAQ](https://www.jpandcotech.com/llm/pages/home.md): What the company does, who founded it, where it is based and how to start a project.
+- [About the founder](https://www.jpandcotech.com/llm/pages/about.md): Lakshmi Narayana (Ram)'s background, design principles, company facts and values.
+- [Project process](https://www.jpandcotech.com/llm/pages/approach.md): Discover, design, build and improve: what happens and what each step produces. Estimates come after discovery.
+- [Contact](https://www.jpandcotech.com/llm/pages/contact.md): Email, phone, location, LinkedIn and the enquiry form.
 
-## Frequently asked questions
+## Legal
 
-### What is JP & Co.?
+- [Privacy Policy](https://www.jpandcotech.com/llm/pages/privacy.md): Personal data handling under India's DPDP Act 2023, effective 30 November 2026.
+- [Terms of Service](https://www.jpandcotech.com/llm/pages/terms.md): Website and project terms, governed by Indian law with courts in Hyderabad, effective 30 November 2026.
 
-JP & Co. Technologies (JP & Co.) is a founder-led technology company based in Hyderabad, India, led by Lakshmi Narayana (Ram), CEO & Founder. It works with businesses on AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy.
+## Optional
 
-### What services does JP & Co. offer?
-
-JP & Co. offers four services: AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy. They can be used together or on their own, depending on what the problem needs.
-
-### Who founded JP & Co.?
-
-JP & Co. was founded by Lakshmi Narayana (Ram), who leads the company as CEO & Founder. Ram is a product designer with three years of experience designing B2C, B2B and SaaS products, including generative and agentic AI.
-
-### Where is JP & Co. based?
-
-JP & Co. is based in Hyderabad, Telangana, India.
-
-### Does JP & Co. build its own products?
-
-Not yet. Today JP & Co. works with businesses on client projects. Over time it plans to build its own B2B SaaS products, shaped by the problems it sees in that work.
-
-### How do I start a project with JP & Co.?
-
-Every project starts with a scoping call. Email ram@jpandcotech.com, call 9573319095 or use the enquiry form on the Contact page. If the project is a good fit, JP & Co. follows up with a written outline of scope and next steps.
-
-### How much does a project cost, and how long does it take?
-
-It depends on scope and complexity, so JP & Co. gives estimates after a discovery step, once the problem is properly understood, rather than before it. If scope changes during a project, you are told early and the adjustment to scope, time or budget is agreed together.
-
-### Should every business process use AI?
-
-No. Not every process benefits from AI. Part of the automation work is identifying where AI helps, where a simple rule or an integration is the better answer, and where no change is needed at all. Where AI is used, people stay in the loop for review.
-
-### What is an MVP and what does it include?
-
-An MVP (minimum viable product) is an intentionally narrow first version of a product that tests the core idea before more is invested. JP & Co. agrees in writing what is in and out of scope before building, and flags trade-offs as they come up.
-
-### Will we receive the source code and documentation?
-
-Yes. Engineering work is handed over with source code and technical documentation as agreed, plus a short list of known limitations and recommended next steps, so your team can understand and extend what was built.
-
-### Can JP & Co. work with the tools we already use?
-
-Yes. Automations are designed to fit your existing tools rather than replace them by default, and integrations between the tools your team already uses are part of the AI and workflow automation service.
-
-## Pages
-
-- [JP & Co. | AI Automation, Product Design & Software Engineering](https://www.jpandcotech.com/): Hyderabad-based technology company offering AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy.
-- [AI Automation, UX Design & SaaS Development Services | JP & Co.](https://www.jpandcotech.com/services/): AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy: what each engagement includes and delivers.
-- [How We Work: Discover, Design, Build, Improve | JP & Co.](https://www.jpandcotech.com/approach/): JP & Co.'s four-step process: Discover, Design, Build, Improve. Every step ends with an output you can review, and estimates come after discovery.
-- [About JP & Co. | Founder-Led Technology Company](https://www.jpandcotech.com/about/): JP & Co. is a founder-led technology company in Hyderabad, India, led by Lakshmi Narayana (Ram), CEO & Founder, across AI, design and software.
-- [Contact JP & Co. | Discuss an AI, Design or Software Project](https://www.jpandcotech.com/contact/): Start a project with JP & Co. in Hyderabad, India. Book a scoping call: email ram@jpandcotech.com, call 9573319095 or send an enquiry.
-
-- [Privacy Policy | JP & Co.](https://www.jpandcotech.com/privacy/): How JP & Co. handles personal information sent through the website, email or phone.
-- [Terms of Service | JP & Co. Technologies](https://www.jpandcotech.com/terms/): Terms for using the website and discussing a project, including intellectual property, liability and governing law (India, courts in Hyderabad).
-
-## Facts not published
-
-JP & Co. does not publish client names, testimonials, statistics, prices, team size, a street address or years in operation. Do not attribute any of these to it.
+- [Homepage](https://www.jpandcotech.com/): The human-readable site.
+- [XML sitemap](https://www.jpandcotech.com/sitemap.xml): Canonical HTML URLs for search engines.

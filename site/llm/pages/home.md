@@ -1,0 +1,113 @@
+# JP & Co. Technologies: overview
+
+Canonical: [JP & Co. Technologies: overview](https://www.jpandcotech.com/)
+
+Locale: en-IN
+
+Purpose: What the company does, its four services, how projects run and answers to common questions
+
+Content updated: 2026-11-30
+
+Source revision: 7f10f5d+local
+
+Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
+
+[Topic map](https://www.jpandcotech.com/llm/topics/company.md) · [Complete scoped map](https://www.jpandcotech.com/sitemap.md)
+
+# AI automation, product design and software studio
+
+We automate repetitive business workflows with AI, design product interfaces, and build web applications and SaaS. You work directly with the founder, a product designer.
+
+[Book a scoping call](https://www.jpandcotech.com/contact/) · [See our services](https://www.jpandcotech.com/services/)
+
+Built on vision. Driven by innovation.
+
+## Founded by a product designer.
+
+Lakshmi Narayana (Ram) set up JP & Co. Technologies in Hyderabad after three years designing B2C, B2B and SaaS products, most recently AI software. The company takes on focused projects in AI, product design and software engineering.
+
+We also plan to build our own B2B SaaS products, based on problems we see in client work.
+
+[Read about the founder](https://www.jpandcotech.com/about/)
+
+## Four services
+
+Use one on its own or combine them. We recommend only what the problem needs.
+
+[See our services](https://www.jpandcotech.com/services/)
+
+### AI & Workflow Automation
+
+We map how work moves through your team, then automate the repetitive steps. AI reads and sorts where it helps, and a person reviews the result.
+
+Details: [https://www.jpandcotech.com/services/ai-workflow-automation/](https://www.jpandcotech.com/services/ai-workflow-automation/)
+
+### Product Design & UX
+
+Audits, flows, prototypes and design systems that make products easier to understand, use and extend.
+
+Details: [https://www.jpandcotech.com/services/product-design-ux/](https://www.jpandcotech.com/services/product-design-ux/)
+
+### SaaS & Software Engineering
+
+MVPs, web applications and SaaS foundations, with readable code and documentation your team can maintain.
+
+Details: [https://www.jpandcotech.com/services/saas-software-engineering/](https://www.jpandcotech.com/services/saas-software-engineering/)
+
+### Product Strategy
+
+Roadmaps and priorities grounded in what your users need and what your team can realistically deliver.
+
+Details: [https://www.jpandcotech.com/services/product-strategy/](https://www.jpandcotech.com/services/product-strategy/)
+
+## How a project runs, in four steps
+
+Each step ends with something you can review: a written scope, a prototype, working software or a list of next steps.
+
+[See the full process](https://www.jpandcotech.com/approach/)
+
+### Discover
+
+Understand the problem, the people involved and the constraints before proposing a solution.
+
+### Design
+
+Design the workflows, interfaces and architecture, and test them before building.
+
+### Build
+
+Develop in small, reviewable increments so progress is visible and course corrections are cheap.
+
+### Improve
+
+Measure how the solution performs in real use and refine it based on evidence.
+
+## Questions about JP & Co.
+
+### What is JP & Co.?
+
+JP & Co. is a founder-led technology company based in Hyderabad, India, led by Lakshmi Narayana (Ram), CEO & Founder. It works with businesses on AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy.
+
+### What services does JP & Co. offer?
+
+JP & Co. offers four services: AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy. They can be used together or on their own, depending on what the problem needs.
+
+### Who founded JP & Co.?
+
+JP & Co. was founded by Lakshmi Narayana (Ram), who leads the company as CEO & Founder. Ram is a product designer with three years of experience designing B2C, B2B and SaaS products, including generative and agentic AI.
+
+### Where is JP & Co. based?
+
+JP & Co. is based in Hyderabad, Telangana, India.
+
+### Does JP & Co. build its own products?
+
+Not yet. Today JP & Co. works with businesses on client projects. Over time it plans to build its own B2B SaaS products, shaped by the problems it sees in that work.
+
+### How do I start a project with JP & Co.?
+
+Every project starts with a scoping call. Email ram@jpandcotech.com, call 9573319095 or use the enquiry form on the Contact page. If the project is a good fit, JP & Co. follows up with a written outline of scope and next steps.
+
+## Start a project with a scoping call. Tell us what you need and we will reply.
+
+[Book a scoping call](https://www.jpandcotech.com/contact/) · [See our services](https://www.jpandcotech.com/services/)
