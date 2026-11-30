@@ -14,13 +14,13 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 [Topic map](https://www.jpandcotech.com/llm/topics/company.md) · [Complete scoped map](https://www.jpandcotech.com/sitemap.md)
 
+Built on vision. Driven by innovation.
+
 # AI automation, product design and software studio
 
 We automate repetitive business workflows with AI, design product interfaces, and build web applications and SaaS. You work directly with the founder, a product designer.
 
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our services](https://www.jpandcotech.com/services/)
-
-Built on vision. Driven by innovation.
 
 ## Founded by a product designer.
 
