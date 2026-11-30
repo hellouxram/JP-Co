@@ -26,3 +26,14 @@ main>section.surface-dark:first-child>div[aria-hidden="true"]>.bg-gradient-to-r{
 .hero-media{background:#031323 url(/assets/hero/jp-co-hero-wave-poster.webp) 72% 100%/cover no-repeat}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 100%;pointer-events:none;user-select:none}
 @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+/* ---- Taste pass (Nov 2026) ---- */
+/* Content no longer fades in on scroll; only the hero enters on load. */
+.reveal,.reveal[data-visible=false],.reveal[data-visible=true]{opacity:1;transform:none;transition:none}
+/* Labels in sentence case instead of spaced capitals */
+.eyebrow{text-transform:none;letter-spacing:.02em;font-size:.875rem}
+/* Hover and press feedback */
+a.group.inline-flex,button.group.inline-flex{transition:background-color .3s,color .3s,border-color .3s,transform .15s}
+a.group.inline-flex:active,button.group.inline-flex:active{transform:translateY(1px) scale(.98)}
+li>article.group{transition:background-color .3s,transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+li>article.group:hover{transform:translateY(-2px);box-shadow:0 10px 24px -18px rgb(7 26 45/.45)}
+@media (prefers-reduced-motion:reduce){li>article.group:hover,a.group.inline-flex:active,button.group.inline-flex:active{transform:none}}

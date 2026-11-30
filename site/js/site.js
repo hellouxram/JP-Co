@@ -266,7 +266,7 @@
       if (note) note.remove();
       form.removeAttribute('aria-describedby');
       submit.removeAttribute('aria-describedby');
-      submitLabel.textContent = 'Send Enquiry';
+      submitLabel.textContent = 'Send enquiry';
       var privacy = form.querySelector('[data-privacy-extra]');
       if (privacy) {
         // Say who processes the submission once a sending service is connected.
@@ -442,7 +442,7 @@
         .catch(function () {
           clearTimeout(timer);
           submit.disabled = false;
-          submitLabel.textContent = 'Send Enquiry';
+          submitLabel.textContent = 'Send enquiry';
           showStatus(
             '<p role="alert" class="border-l-2 border-jp-error bg-jp-white p-5 text-jp-ink">Sorry — your enquiry could not be sent. Please try again, or email ' +
               emailLink() + ' directly.</p>',

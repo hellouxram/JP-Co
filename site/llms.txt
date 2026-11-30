@@ -12,17 +12,17 @@ Company LinkedIn: https://www.linkedin.com/company/jp-co-technologies/
 
 ## Services
 
-- [AI & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/): Map how work actually flows, then automate the repetitive parts — with AI where it helps and people kept in the loop where it matters. Includes: Business process mapping of current and proposed workflows; Identifying steps suited to rules-based automation, AI assistance, or neither; AI-assisted workflows such as document handling, triage, summarisation and data extraction, with human review where needed; Integrations between the tools your team already uses; AI agents and assistants for defined tasks, with clear controls and a person in the loop.
+- [AI & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/): We map how work moves through your team, then automate the repetitive steps. AI reads and sorts where it helps, and a person reviews the result. Includes: Business process mapping of current and proposed workflows; Identifying steps suited to rules-based automation, AI assistance, or neither; AI-assisted workflows such as document handling, triage, summarisation and data extraction, with human review where needed; Integrations between the tools your team already uses; AI agents and assistants for defined tasks, with clear controls and a person in the loop.
 - [Product Design & UX](https://www.jpandcotech.com/services/product-design-ux/): Audits, flows, prototypes and design systems that make products easier to understand, use and extend. Includes: UX audits of existing products and journeys; User flows, information architecture and wireframes; Interactive prototypes for testing ideas before they are built; Design systems: components, tokens and usage guidance; Design for AI products: agent workflows, transparency, human control and failure states.
-- [SaaS & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/): MVPs, web applications and SaaS foundations built to be maintained — not just launched. Includes: MVP scoping and build for new products; Web applications and internal tools; SaaS foundations such as authentication, roles, admin and billing integration; APIs and integrations with third-party services.
+- [SaaS & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/): MVPs, web applications and SaaS foundations, with readable code and documentation your team can maintain. Includes: MVP scoping and build for new products; Web applications and internal tools; SaaS foundations such as authentication, roles, admin and billing integration; APIs and integrations with third-party services.
 - [Product Strategy](https://www.jpandcotech.com/services/product-strategy/): Roadmaps and priorities grounded in what your users need and what your team can realistically deliver. Includes: Product discovery and problem definition; Product roadmapping and prioritisation; Requirement definition for upcoming work; Build-versus-buy and technical feasibility assessments.
 
 ## How projects work
 
 - **Discover:** Understand the problem, the people involved and the constraints before proposing a solution. Discovery can be short for well-understood problems and longer for complex ones. Estimates are given after this step, not before it.
-- **Design:** Shape the solution — workflows, interfaces and architecture — and test it before committing to build. Designs often change after feedback. That is the point of this step — it is cheaper to change a design than finished software.
+- **Design:** Design the workflows, interfaces and architecture, and test them before building. Designs often change after feedback. Changing a design costs far less than changing finished software.
 - **Build:** Develop in small, reviewable increments so progress is visible and course corrections are cheap. Timelines depend on scope and complexity. If something changes, we will tell you early and agree how to adjust scope, time or budget.
-- **Improve:** Measure how the solution performs in real use and refine it based on evidence. Real-world use always reveals something new. Planning for a period of refinement leads to better outcomes than treating launch as the finish line.
+- **Improve:** Measure how the solution performs in real use and refine it based on evidence. Real use shows problems that testing misses, so we plan time for fixes after launch.
 
 ## Frequently asked questions
 
@@ -48,7 +48,7 @@ Not yet. Today JP & Co. works with businesses on client projects. Over time it p
 
 ### How do I start a project with JP & Co.?
 
-Every project starts with a scoping call. Email ram@jpandcotech.com, call 9573319095 or use the enquiry form on the Contact page. If it looks like a good fit, JP & Co. follows up with a written outline of scope and next steps.
+Every project starts with a scoping call. Email ram@jpandcotech.com, call 9573319095 or use the enquiry form on the Contact page. If the project is a good fit, JP & Co. follows up with a written outline of scope and next steps.
 
 ### How much does a project cost, and how long does it take?
 
