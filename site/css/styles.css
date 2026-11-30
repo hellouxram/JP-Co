@@ -246,7 +246,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: rgb(248 245 235 / .82);
 }
 .hero-tagline::before { content: ""; width: 1px; height: 40px; background: rgb(212 180 131 / .75); flex: none; }
-.hero-title { font-size: var(--fs-hero); line-height: 1.1; color: var(--hero-text); }
+.hero-title { font-size: min(var(--fs-hero), 9.4vw); line-height: 1.1; color: var(--hero-text); text-wrap: initial; }
+.hero-title span { display: block; white-space: nowrap; }
+.hero-content > .hero-title { max-width: none; }
 .hero-lead { margin-top: 28px; font-size: var(--fs-lead); color: var(--hero-muted); max-width: 36rem; }
 .hero .actions { margin-top: 40px; }
 
