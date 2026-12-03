@@ -27,6 +27,7 @@ Use that document's cited sources and canonical page; if the requested informati
 - [Product design and UX](https://www.jpandcotech.com/llm/pages/product-design-ux.md): UX audits, user flows, prototypes, design systems and design for AI products.
 - [SaaS and software engineering](https://www.jpandcotech.com/llm/pages/saas-software-engineering.md): MVPs, web applications, internal tools, SaaS foundations and API integrations, handed over with source code and documentation.
 - [Product strategy](https://www.jpandcotech.com/llm/pages/product-strategy.md): Discovery, roadmaps, prioritisation and build-versus-buy decisions.
+- [Fixed-scope packages](https://www.jpandcotech.com/llm/pages/packages.md): Six packages (AI Workflow Pilot, AI Knowledge Assistant, AI Feature Sprint, UX Audit, Product Discovery Sprint, MVP Build) with timelines and deliverables. Prices are confirmed after a scoping call.
 
 ## Company
 
@@ -34,6 +35,11 @@ Use that document's cited sources and canonical page; if the requested informati
 - [About the founder](https://www.jpandcotech.com/llm/pages/about.md): Lakshmi Narayana (Ram)'s background, design principles, company facts and values.
 - [Project process](https://www.jpandcotech.com/llm/pages/approach.md): Discover, design, build and improve: what happens and what each step produces. Estimates come after discovery.
 - [Contact](https://www.jpandcotech.com/llm/pages/contact.md): Email, phone, location, LinkedIn and the enquiry form.
+
+## Guides
+
+- [AI workflow automation cost in 2026](https://www.jpandcotech.com/llm/pages/ai-automation-cost.md): Sourced build and running cost ranges, cost drivers and vendor questions.
+- [Outsourcing an MVP to India](https://www.jpandcotech.com/llm/pages/outsource-mvp-india.md): Rates, contract terms, time zones and warning signs.
 
 ## Legal
 

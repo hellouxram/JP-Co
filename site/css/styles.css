@@ -522,3 +522,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   body { color: #000; background: #fff; }
 }
 .service-block .h2-like { font-size: clamp(1.875rem, 3vw, 2.75rem); }
+
+/* Packages */
+.card .h3-like { font-size: var(--fs-h3); }
+.pkg-grid > li { display: flex; }
+.pkg-grid .card { width: 100%; }
+.pkg-grid > li { scroll-margin-top: 96px; }
+.pkg-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0 !important; margin-bottom: 4px; }
+.pkg-meta span { display: inline-block; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; color: var(--text) !important; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; }
+.card .list-title { color: var(--text); }

@@ -136,18 +136,28 @@
       'saas-software-engineering': 'SaaS & Software Engineering',
       'product-strategy': 'Product Strategy',
     };
+    var PACKAGES = {
+      'ai-workflow-pilot': 'AI Workflow Pilot',
+      'ai-knowledge-assistant': 'AI Knowledge Assistant',
+      'ai-feature-sprint': 'AI Feature Sprint',
+      'ux-audit': 'UX Audit',
+      'discovery-sprint': 'Product Discovery Sprint',
+      'mvp-build': 'MVP Build',
+    };
     var ORDER = ['name', 'email', 'business', 'projectType', 'details'];
+    var EXTRA = ['region', 'timeline', 'budget'];
     var field = function (n) { return document.getElementById('contact-' + n); };
     var status = form.querySelector('.status');
     var submit = form.querySelector('button[type="submit"]');
     var submitLabel = submit.querySelector('.label');
 
-    var preset = SERVICES[new URLSearchParams(location.search).get('service')];
+    var qs = new URLSearchParams(location.search);
+    var preset = SERVICES[qs.get('service')] || PACKAGES[qs.get('package')];
     if (preset) field('projectType').value = preset;
 
     var values = function () {
       var v = {};
-      ORDER.concat('hpField').forEach(function (n) { v[n] = (form.elements[n] && form.elements[n].value) || ''; });
+      ORDER.concat(EXTRA, 'hpField').forEach(function (n) { v[n] = (form.elements[n] && form.elements[n].value) || ''; });
       return v;
     };
 
@@ -238,7 +248,9 @@
       if (details.length > 1500) details = details.slice(0, 1500) + '… (truncated, please paste the rest of your message here)';
       var lines = ['Name: ' + v.name.trim(), 'Email: ' + v.email.trim()];
       if (v.business.trim()) lines.push('Business: ' + v.business.trim());
-      lines.push('Project type: ' + v.projectType, '', details);
+      lines.push('Project type: ' + v.projectType);
+      EXTRA.forEach(function (n) { if (v[n]) lines.push(n.charAt(0).toUpperCase() + n.slice(1) + ': ' + v[n]); });
+      lines.push('', details);
       return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Project enquiry: ' + (v.projectType || 'General')) +
         '&body=' + encodeURIComponent(lines.join('\n'));
     };
@@ -271,6 +283,9 @@
           business: v.business.trim(),
           projectType: v.projectType,
           details: v.details.trim(),
+          region: v.region,
+          timeline: v.timeline,
+          budget: v.budget,
           _subject: 'New enquiry via website: ' + v.projectType,
           _gotcha: v.hpField,
         }),
