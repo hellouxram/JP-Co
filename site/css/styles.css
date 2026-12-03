@@ -531,3 +531,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pkg-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0 !important; margin-bottom: 4px; }
 .pkg-meta span { display: inline-block; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; color: var(--text) !important; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; }
 .card .list-title { color: var(--text); }
+
+/* Founder photo */
+.founder-photo { display: block; }
+.founder-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
+.person-card .person-photo img { width: 100%; height: auto; margin: 0 0 28px; border: 1px solid #2C4159; }
+.founder-split { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 900px) { .founder-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; } }
+.founder-figure { margin: 0; max-width: 440px; }
+.founder-figure figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 16px; padding-left: 16px; border-left: 1px solid var(--gold); }
+.founder-figure figcaption strong { font-weight: 600; color: var(--text); }
+.founder-figure figcaption span { color: var(--muted); font-size: .9375rem; }
