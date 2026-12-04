@@ -1,6 +1,6 @@
 # JP & Co. Technologies content map
 
-Inventory scope: complete. Public documents: 14.
+Inventory scope: complete. Public documents: 15.
 
 JP & Co. Technologies is a founder-led technology company in Hyderabad, India, offering AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy.
 
@@ -27,3 +27,4 @@ JP & Co. Technologies is a founder-led technology company in Hyderabad, India, o
 - [Fixed-scope packages](https://www.jpandcotech.com/llm/pages/packages.md): Six fixed-scope packages with timelines, deliverables and who each is for; prices confirmed after a scoping call (en-IN); [canonical page](https://www.jpandcotech.com/packages/).
 - [AI workflow automation cost guide](https://www.jpandcotech.com/llm/pages/ai-automation-cost.md): Sourced 2026 cost ranges, cost drivers, running costs and vendor questions (en-IN); [canonical page](https://www.jpandcotech.com/guides/ai-automation-cost/).
 - [Outsourcing an MVP to India: buyer's checklist](https://www.jpandcotech.com/llm/pages/outsource-mvp-india.md): Rates, contract terms, time zones and warning signs (en-IN); [canonical page](https://www.jpandcotech.com/guides/outsource-mvp-india/).
+- [Workflow automation checklist](https://www.jpandcotech.com/llm/pages/checklist.md): Ten yes-or-no questions to judge whether a task is worth automating, with scoring (en-IN); [canonical page](https://www.jpandcotech.com/checklist/).

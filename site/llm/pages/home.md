@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: What the company does, its four services, how projects run and answers to common questions
 
-Content updated: 2026-11-30
+Content updated: 2026-12-04
 
 Source revision: 7f10f5d+local
 
@@ -111,6 +111,18 @@ Not yet. Today JP & Co. works with businesses on client projects. Over time it p
 ### How do I start a project with JP & Co.?
 
 Every project starts with a scoping call. Email ram@jpandcotech.com, call +91 95733 19095 or use the enquiry form on the Contact page. If the project is a good fit, JP & Co. follows up with a written outline of scope and next steps.
+
+### Will you replace my team?
+
+No. We work alongside the people who already run the process or the product. They know the edge cases, and they will own the result after handover.
+
+### Who actually does the work?
+
+Ram leads every project and is your point of contact from the scoping call to handover. If a project needs a specialist, such as an extra developer, we name them and their role in the written outline before work starts.
+
+### What if it doesn't work?
+
+Every step ends with something you can review, so problems show up early, while they are cheap to fix. If the scoping call shows we are not the right fit, we say so.
 
 ## Start a project with a scoping call. Tell us what you need and we will reply.
 

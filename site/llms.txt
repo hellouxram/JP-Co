@@ -41,6 +41,8 @@ Use that document's cited sources and canonical page; if the requested informati
 - [AI workflow automation cost in 2026](https://www.jpandcotech.com/llm/pages/ai-automation-cost.md): Sourced build and running cost ranges, cost drivers and vendor questions.
 - [Outsourcing an MVP to India](https://www.jpandcotech.com/llm/pages/outsource-mvp-india.md): Rates, contract terms, time zones and warning signs.
 
+- [Workflow automation checklist](https://www.jpandcotech.com/llm/pages/checklist.md): Ten yes-or-no questions to judge whether a task is worth automating.
+
 ## Legal
 
 - [Privacy Policy](https://www.jpandcotech.com/llm/pages/privacy.md): Personal data handling under India's DPDP Act 2023, effective 30 November 2026.
