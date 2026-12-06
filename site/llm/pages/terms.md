@@ -61,7 +61,7 @@ How we handle personal information is explained in our [Privacy Policy](https://
 
 ## Third-party links and services
 
-This site may link to other websites, such as LinkedIn. We are not responsible for their content or practices. Our contact form is delivered by Formspree and the site is hosted on GitHub Pages; their own terms apply to their services.
+This site may link to other websites, such as LinkedIn. We are not responsible for their content or practices. Our contact form is delivered through Google and the site is hosted on GitHub Pages; their own terms apply to their services.
 
 ## Disclaimer
 

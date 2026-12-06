@@ -15,7 +15,7 @@ site/                        ← everything in here is published
 ├─ services/<slug>/          One page per service
 ├─ approach/index.html       Approach
 ├─ about/index.html          About
-├─ contact/index.html        Contact (Formspree enquiry form)
+├─ contact/index.html        Contact (Google Apps Script enquiry form)
 ├─ privacy/, terms/          Privacy Policy and Terms of Service
 ├─ 404.html                  Not-found page (noindex)
 ├─ css/styles.css            All styles: v5 light tokens and components
@@ -53,7 +53,7 @@ docs/ASSETS.md               How the logo and hero files were derived
 
 ## Contact form
 
-The form posts to **Formspree** (`https://formspree.io/f/xqpqoabj`), which emails each enquiry to ram@jpandcotech.com. `main.js` validates the fields, shows errors next to each field and in a summary, and shows "received" only after Formspree confirms the send. Without JavaScript the form still posts directly to Formspree. To switch services, change `data-endpoint` and `action` on the `<form>` in `site/contact/index.html`.
+The form posts to **Google Apps Script** (`https://formspree.io/f/xqpqoabj`), which emails each enquiry to ram@jpandcotech.com. `main.js` validates the fields, shows errors next to each field and in a summary, and shows "received" only after Google Apps Script confirms the send. Without JavaScript the form still posts directly to Google Apps Script. To switch services, change `data-endpoint` and `action` on the `<form>` in `site/contact/index.html`.
 
 ## Preview and deploy
 

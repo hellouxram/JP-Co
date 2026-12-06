@@ -54,7 +54,7 @@ We process your information because you gave it to us for a specific purpose, su
 
 We share your information only with service providers who help us run this website and our communications, and only as far as they need it:
 
-- Formspree, Inc. (United States) receives contact-form submissions, stores them in our Formspree account and forwards them to our inbox. See [Formspree’s privacy policy](https://formspree.io/legal/privacy-policy).
+- Google (Google Workspace and Google Apps Script) receives contact-form submissions and emails them to our inbox at info@jpandcotech.com. The form does not store submissions anywhere else. See [Google’s privacy policy](https://policies.google.com/privacy).
 - GitHub, Inc. (United States) hosts this website through GitHub Pages. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - Our email provider hosts the info@jpandcotech.com mailbox where your messages are received.
 
@@ -62,13 +62,13 @@ We may also disclose information if the law requires it, for example in response
 
 ## Transfers outside India
 
-Formspree and GitHub may process and store information in the United States and other countries. We use them under their published terms and privacy policies. Transfers outside India are made in line with the Digital Personal Data Protection Act, 2023 and any restrictions the Government of India sets under it.
+Google and GitHub may process and store information in the United States and other countries. We use them under their published terms and privacy policies. Transfers outside India are made in line with the Digital Personal Data Protection Act, 2023 and any restrictions the Government of India sets under it.
 
 ## How long we keep it
 
 - Enquiries that do not lead to work are deleted within 12 months of our last contact.
 - Information related to an engagement is kept for the length of the engagement and for as long afterwards as tax, accounting or other laws require.
-- Form submissions are periodically removed from our Formspree account once they have reached our inbox.
+- Form submissions are kept only in our email inbox and deleted when they are no longer needed to respond or follow up.
 
 When we no longer need your information, we delete it.
 

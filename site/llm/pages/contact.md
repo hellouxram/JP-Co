@@ -40,4 +40,4 @@ Hyderabad, Telangana, India
 
 ## Tell us about your project
 
-Use the enquiry form on [the contact page](https://www.jpandcotech.com/contact/). It asks for your name, email, business (optional), project type and project details. Submissions are delivered by Formspree; see the [Privacy Policy](https://www.jpandcotech.com/privacy/).
+Use the enquiry form on [the contact page](https://www.jpandcotech.com/contact/). It asks for your name, email, business (optional), project type and project details. Submissions are emailed to info@jpandcotech.com through Google; see the [Privacy Policy](https://www.jpandcotech.com/privacy/).

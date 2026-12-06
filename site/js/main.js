@@ -6,11 +6,11 @@
  *   MobileNav     accessible full-screen menu
  *   HeroMedia     original wave video over the static poster, when motion is allowed
  *   MotionControl visible pause/play button for the hero video
- *   ContactForm   validation and Formspree submission
+ *   ContactForm   validation and submission (Google Apps Script)
  *   Footer        current year
  *
  * Without JavaScript the pages still work: content and links are in the HTML,
- * the hero shows the static poster, and the form posts straight to Formspree.
+ * the hero shows the static poster, and the form posts straight to the Apps Script endpoint.
  */
 (function () {
   'use strict';
@@ -276,7 +276,9 @@
       fetch(endpoint, {
         method: 'POST',
         signal: controller ? controller.signal : undefined,
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        // Google Apps Script needs a simple (text/plain) request so the browser skips the CORS preflight.
+        headers: /script\.google\.com/.test(endpoint) ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', Accept: 'application/json' },
+        redirect: 'follow',
         body: JSON.stringify({
           name: v.name.trim(),
           email: v.email.trim(),
@@ -293,6 +295,10 @@
         .then(function (res) {
           clearTimeout(timer);
           if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json().catch(function () { return { ok: true }; });
+        })
+        .then(function (out) {
+          if (out && out.ok === false) throw new Error(out.error || 'rejected');
           var done = document.createElement('div');
           done.className = 'form-done';
           done.tabIndex = -1;
