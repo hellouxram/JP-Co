@@ -588,3 +588,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .product-card h3 { font-size: var(--fs-h3); }
 .product-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .product-media .product-num { z-index: 1; top: 14px; left: 14px; padding: 4px 10px; border-radius: 999px; background: rgb(4 18 41 / .82); border: 1px solid rgb(212 180 131 / .35); }
+
+/* Core partner */
+.partner-band { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.partner-band h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.partner-mark { font-family: var(--font-sans); font-weight: 600; font-size: .6em; letter-spacing: .04em; color: var(--accent); }
+
+.product-next { border-style: dashed; border-color: var(--control-border); background: transparent; }
+.product-media-next { background: transparent; border-bottom: 1px dashed var(--control-border); }
+.product-media-next::after { display: none; }
+.product-media-next .product-num { background: transparent; color: var(--accent); }
+.next-plus { font-family: var(--font-serif); font-size: 4rem; line-height: 1; color: var(--accent); }

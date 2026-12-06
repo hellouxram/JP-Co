@@ -62,12 +62,19 @@ Details: [https://www.jpandcotech.com/services/product-strategy/](https://www.jp
 
 ## Apps we've built for clients
 
-Products JP & Co. designed and built for clients. All four are live and in use. They are client-owned, not JP & Co. products.
+Products JP & Co. designed and built for clients. All are live and in use. They are client-owned, not JP & Co. products.
 
-- Andhrapatham (News app): A digital news platform for regional news and information, designed for quick reading on mobile.
-- GodownWala (Inventory management): Stock, orders, billing and day-to-day operations in one place, for businesses that run a godown or warehouse.
-- Hospital Hub (Healthcare app): A digital platform that streamlines hospital and healthcare operations.
-- AP Dandora (News app): A news platform focused on timely regional news and updates from Andhra Pradesh.
+- Andhrapatham (news app): A digital news platform for regional news and information.
+- GodownWala (inventory): Stock, orders, billing and day-to-day operations for businesses that run a godown or warehouse.
+- Hospital Hub (health app): A digital platform that streamlines hospital and healthcare operations.
+- AP Dandora (news app): Timely regional news and updates from Andhra Pradesh.
+- MeeBuddy (shopping): Local shopping, daily needs, services, a farm market and local jobs for towns and villages in Andhra Pradesh. https://meebuddy.com/
+- LiveBreak (news app): A personalised news feed with local and topic feeds, short video clips, groups and reader-submitted stories. https://livebreak.co/
+- CareerCova (careers): Job listings, career guidance, resume and interview tools, and study-abroad support. https://careercova.com/
+
+## Core partner
+
+AZLogic Solutions (https://azlogicsolutions.com/), based in Mesa, Arizona, is JP & Co.'s core technology partner. It builds custom web and mobile software, AI agents, cloud and cybersecurity. The two companies work together on client projects.
 
 ## How a project runs, in four steps
 
@@ -115,7 +122,7 @@ JP & Co. is based in Hyderabad, Telangana, India.
 
 ### Does JP & Co. build its own products?
 
-Not yet. Today JP & Co. works on client projects, including live apps such as Andhrapatham, AP Dandora, GodownWala and Hospital Hub. Over time it plans to build its own B2B SaaS products, shaped by the problems it sees in that work.
+Not yet. Today JP & Co. works on client projects, including live apps such as Andhrapatham, LiveBreak, MeeBuddy, CareerCova, GodownWala and Hospital Hub. Over time it plans to build its own B2B SaaS products, shaped by the problems it sees in that work.
 
 ### How do I start a project with JP & Co.?
 
