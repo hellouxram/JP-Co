@@ -4,7 +4,7 @@ Canonical: [Contact details](https://www.jpandcotech.com/contact/)
 
 Locale: en-IN
 
-Purpose: Email, phone, location, LinkedIn and how to send an enquiry
+Purpose: Email, location, LinkedIn and how to send an enquiry
 
 Content updated: 2026-11-30
 
