@@ -16,7 +16,7 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 # Founder-led technology company in Hyderabad
 
-JP & Co. Technologies was founded by Lakshmi Narayana (Ram), a product designer who also builds React prototypes and directs AI agents. The company works on AI workflow automation, product design and software, and builds its own products in news, inventory and healthcare.
+JP & Co. Technologies was founded by Lakshmi Narayana (Ram), a product designer who also builds React prototypes and directs AI agents. The company works on AI workflow automation, product design and software, and plans to build its own B2B SaaS products later.
 
 ## Build useful software and be clear about its limits.
 
@@ -88,11 +88,11 @@ Show what the AI is doing, keep people in control and make its outputs traceable
 
 Plan for the moments when AI or software gets it wrong, so people can notice and recover.
 
-## Client work and our own products.
+## From client work to our own products.
 
 Today, JP & Co. works with businesses on AI and workflow automation, product design, software engineering and product strategy.
 
-We also build products of our own: Andhrapatham and AP Dandora for regional news, GodownWala for inventory and billing, and Hospital Hub for hospital operations. Building our own products keeps us close to the problems our clients face.
+Client apps we have built, including Andhrapatham, AP Dandora, GodownWala and Hospital Hub, are live and in use. Over time, we plan to develop proprietary B2B SaaS products, informed by the problems we see in that work.
 
 ## Company facts
 
@@ -122,7 +122,7 @@ AI & Workflow Automation · Product Design & UX · SaaS & Software Engineering �
 
 **Direction**
 
-Client projects and four products of our own: Andhrapatham, AP Dandora, GodownWala and Hospital Hub
+Client work today, including live apps for clients; proprietary B2B SaaS products over time
 
 **Contact**
 

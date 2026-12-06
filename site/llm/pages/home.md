@@ -26,7 +26,7 @@ We automate repetitive business workflows with AI, design product interfaces, an
 
 Lakshmi Narayana (Ram) set up JP & Co. Technologies in Hyderabad after three years designing B2C, B2B and SaaS products, most recently AI software. The company takes on focused projects in AI, product design and software engineering.
 
-We also build products of our own, in regional news, inventory management and healthcare.
+We also plan to build our own B2B SaaS products, based on problems we see in client work.
 
 [Read about the founder](https://www.jpandcotech.com/about/)
 
@@ -60,9 +60,9 @@ Roadmaps and priorities grounded in what your users need and what your team can 
 
 Details: [https://www.jpandcotech.com/services/product-strategy/](https://www.jpandcotech.com/services/product-strategy/)
 
-## Products built by JP & Co.
+## Apps we've built for clients
 
-We don't only build for clients. We build and run products of our own.
+Products JP & Co. designed and built for clients. All four are live and in use. They are client-owned, not JP & Co. products.
 
 - Andhrapatham (News app): A digital news platform for regional news and information, designed for quick reading on mobile.
 - GodownWala (Inventory management): Stock, orders, billing and day-to-day operations in one place, for businesses that run a godown or warehouse.
@@ -115,7 +115,7 @@ JP & Co. is based in Hyderabad, Telangana, India.
 
 ### Does JP & Co. build its own products?
 
-Yes. JP & Co. has four products of its own: Andhrapatham and AP Dandora, regional news apps; GodownWala, for inventory, orders and billing; and Hospital Hub, for hospital operations. It also takes on client projects.
+Not yet. Today JP & Co. works on client projects, including live apps such as Andhrapatham, AP Dandora, GodownWala and Hospital Hub. Over time it plans to build its own B2B SaaS products, shaped by the problems it sees in that work.
 
 ### How do I start a project with JP & Co.?
 
