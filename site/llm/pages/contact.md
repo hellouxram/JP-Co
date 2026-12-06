@@ -18,9 +18,9 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 Share a little about what you are working on. We will reply to arrange a scoping call if it looks like a good fit.
 
-## Email, phone and location
+## Email and location
 
-Contact Lakshmi Narayana (Ram), CEO & Founder. JP & Co. Technologies is based in Hyderabad, Telangana, India.
+Write to us at info@jpandcotech.com. JP & Co. Technologies is based in Hyderabad, Telangana, India.
 
 **Email**
 
