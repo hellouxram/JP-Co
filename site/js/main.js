@@ -144,6 +144,12 @@
       'discovery-sprint': 'Product Discovery Sprint',
       'mvp-build': 'MVP Build',
     };
+    var PRODUCTS = {
+      'andhrapatham': 'Andhrapatham',
+      'godownwala': 'GodownWala',
+      'hospital-hub': 'Hospital Hub',
+      'ap-dandora': 'AP Dandora',
+    };
     var ORDER = ['name', 'email', 'business', 'projectType', 'details'];
     var EXTRA = ['region', 'timeline', 'budget'];
     var field = function (n) { return document.getElementById('contact-' + n); };
@@ -152,7 +158,7 @@
     var submitLabel = submit.querySelector('.label');
 
     var qs = new URLSearchParams(location.search);
-    var preset = SERVICES[qs.get('service')] || PACKAGES[qs.get('package')];
+    var preset = SERVICES[qs.get('service')] || PACKAGES[qs.get('package')] || PRODUCTS[qs.get('product')];
     if (preset) field('projectType').value = preset;
 
     var values = function () {

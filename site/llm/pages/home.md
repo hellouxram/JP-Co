@@ -26,7 +26,7 @@ We automate repetitive business workflows with AI, design product interfaces, an
 
 Lakshmi Narayana (Ram) set up JP & Co. Technologies in Hyderabad after three years designing B2C, B2B and SaaS products, most recently AI software. The company takes on focused projects in AI, product design and software engineering.
 
-We also plan to build our own B2B SaaS products, based on problems we see in client work.
+We also build products of our own, in regional news, inventory management and healthcare.
 
 [Read about the founder](https://www.jpandcotech.com/about/)
 
@@ -59,6 +59,15 @@ Details: [https://www.jpandcotech.com/services/saas-software-engineering/](https
 Roadmaps and priorities grounded in what your users need and what your team can realistically deliver.
 
 Details: [https://www.jpandcotech.com/services/product-strategy/](https://www.jpandcotech.com/services/product-strategy/)
+
+## Products built by JP & Co.
+
+We don't only build for clients. We build and run products of our own.
+
+- Andhrapatham (News app): A digital news platform for regional news and information, designed for quick reading on mobile.
+- GodownWala (Inventory management): Stock, orders, billing and day-to-day operations in one place, for businesses that run a godown or warehouse.
+- Hospital Hub (Healthcare app): A digital platform that streamlines hospital and healthcare operations.
+- AP Dandora (News app): A news platform focused on timely regional news and updates from Andhra Pradesh.
 
 ## How a project runs, in four steps
 
@@ -106,7 +115,7 @@ JP & Co. is based in Hyderabad, Telangana, India.
 
 ### Does JP & Co. build its own products?
 
-Not yet. Today JP & Co. works with businesses on client projects. Over time it plans to build its own B2B SaaS products, shaped by the problems it sees in that work.
+Yes. JP & Co. has four products of its own: Andhrapatham and AP Dandora, regional news apps; GodownWala, for inventory, orders and billing; and Hospital Hub, for hospital operations. It also takes on client projects.
 
 ### How do I start a project with JP & Co.?
 
