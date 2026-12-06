@@ -53,7 +53,7 @@ docs/ASSETS.md               How the logo and hero files were derived
 
 ## Contact form
 
-The form posts to **Google Apps Script** (`https://formspree.io/f/xqpqoabj`), which emails each enquiry to ram@jpandcotech.com. `main.js` validates the fields, shows errors next to each field and in a summary, and shows "received" only after Google Apps Script confirms the send. Without JavaScript the form still posts directly to Google Apps Script. To switch services, change `data-endpoint` and `action` on the `<form>` in `site/contact/index.html`.
+The form posts to **Google Apps Script** (source in `docs/contact-form.gs`, deployed as a web app under the info@jpandcotech.com Google account), which emails each enquiry to info@jpandcotech.com. `main.js` validates the fields, shows errors next to each field and in a summary, and shows "received" only after Google Apps Script confirms the send. Without JavaScript the form still posts directly to Google Apps Script. To switch services, change `data-endpoint` and `action` on the `<form>` in `site/contact/index.html`.
 
 ## Preview and deploy
 
