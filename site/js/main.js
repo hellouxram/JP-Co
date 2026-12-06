@@ -128,7 +128,7 @@
   if (form) setUpForm(form);
 
   function setUpForm(form) {
-    var EMAIL = 'ram@jpandcotech.com';
+    var EMAIL = 'info@jpandcotech.com';
     var endpoint = (form.getAttribute('data-endpoint') || '').trim();
     var SERVICES = {
       'ai-workflow-automation': 'AI & Workflow Automation',

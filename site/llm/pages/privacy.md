@@ -22,7 +22,7 @@ How JP & Co. handles the personal information you share with us through this web
 
 JP & Co. Technologies is a founder-led technology business based in Hyderabad, Telangana, India, led by Lakshmi Narayana (Ram), CEO & Founder. In this policy, “we”, “us” and “our” mean JP & Co. Technologies (JP & Co.).
 
-We decide why and how the personal information described here is used, which makes us the Data Fiduciary for it under India’s Digital Personal Data Protection Act, 2023. You can reach us at [ram@jpandcotech.com](mailto:ram@jpandcotech.com) or [+91 95733 19095](tel:+919573319095).
+We decide why and how the personal information described here is used, which makes us the Data Fiduciary for it under India’s Digital Personal Data Protection Act, 2023. You can reach us at [info@jpandcotech.com](mailto:info@jpandcotech.com).
 
 ## What we collect
 
@@ -56,7 +56,7 @@ We share your information only with service providers who help us run this websi
 
 - Formspree, Inc. (United States) receives contact-form submissions, stores them in our Formspree account and forwards them to our inbox. See [Formspree’s privacy policy](https://formspree.io/legal/privacy-policy).
 - GitHub, Inc. (United States) hosts this website through GitHub Pages. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- Our email provider hosts the ram@jpandcotech.com mailbox where your messages are received.
+- Our email provider hosts the info@jpandcotech.com mailbox where your messages are received.
 
 We may also disclose information if the law requires it, for example in response to a valid request from a government authority. We do not otherwise share or sell it.
 
@@ -83,7 +83,7 @@ Under the Digital Personal Data Protection Act, 2023 you have the right to:
 - Have a grievance about how we handle your information addressed.
 - Nominate another person to exercise these rights for you in the event of your death or incapacity.
 
-To use any of these rights, email [ram@jpandcotech.com](mailto:ram@jpandcotech.com). We may need to confirm your identity first. We aim to respond within 30 days. If you are not satisfied with our response, you can complain to the Data Protection Board of India.
+To use any of these rights, email [info@jpandcotech.com](mailto:info@jpandcotech.com). We may need to confirm your identity first. We aim to respond within 30 days. If you are not satisfied with our response, you can complain to the Data Protection Board of India.
 
 ## How we protect it
 
@@ -105,6 +105,5 @@ Lakshmi Narayana (Ram), CEO & Founder
 
 JP & Co. Technologies, Hyderabad, Telangana, India
 
-Email: [ram@jpandcotech.com](mailto:ram@jpandcotech.com)
+Email: [info@jpandcotech.com](mailto:info@jpandcotech.com)
 
-Phone: [+91 95733 19095](tel:+919573319095)

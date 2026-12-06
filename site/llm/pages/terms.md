@@ -89,6 +89,5 @@ Lakshmi Narayana (Ram), CEO & Founder
 
 JP & Co. Technologies, Hyderabad, Telangana, India
 
-Email: [ram@jpandcotech.com](mailto:ram@jpandcotech.com)
+Email: [info@jpandcotech.com](mailto:info@jpandcotech.com)
 
-Phone: [+91 95733 19095](tel:+919573319095)

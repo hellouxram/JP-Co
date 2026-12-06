@@ -30,7 +30,7 @@ CEO & Founder
 
 Product designer · AI, SaaS & B2B products
 
-[ram@jpandcotech.com](mailto:ram@jpandcotech.com)
+[info@jpandcotech.com](mailto:info@jpandcotech.com)
 
 [Portfolio: hellouxram.com](https://hellouxram.com/) · [LinkedIn: in/uxram](https://www.linkedin.com/in/uxram)
 
@@ -126,7 +126,7 @@ Client work today, including live apps for clients; proprietary B2B SaaS product
 
 **Contact**
 
-ram@jpandcotech.com · +91 95733 19095
+info@jpandcotech.com
 
 ## Our values
 
