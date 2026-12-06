@@ -1,0 +1,916 @@
+"""Rebuild the JP & Co. site pages with semantic, framework-free markup (Brand Guidelines v5.0).
+
+Content source: the reviewed Markdown bodies in seo-work/markdown/source (same revision as the
+current HTML). Head metadata and JSON-LD are copied unchanged from the existing pages.
+Run once; the output HTML is the maintained source afterwards.
+"""
+import html, re, sys
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent.parent / "site"
+SRC = Path(__file__).resolve().parent / "content"
+ORIGIN = "https://www.jpandcotech.com"
+
+SERVICES = [
+    ("ai-workflow-automation", "AI & Workflow Automation"),
+    ("product-design-ux", "Product Design & UX"),
+    ("saas-software-engineering", "SaaS & Software Engineering"),
+    ("product-strategy", "Product Strategy"),
+]
+NAV = [("/", "Home"), ("/services/", "Services"), ("/packages/", "Packages"), ("/approach/", "Approach"), ("/about/", "About"), ("/contact/", "Contact")]
+
+ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
+ICON = {
+    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 6.5 8 6 8-6"/></svg>',
+    "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 7 7l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2Z"/></svg>',
+    "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>',
+    "linkedin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>',
+    "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+    "sun": '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
+    "moon": '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>',
+    "menu": '<svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16"/></svg>',
+    "close": '<svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>',
+    "pause": '<svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    "play": '<svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 7 5.5Z"/></svg>',
+}
+
+
+# ------------------------------------------------------------------ inline markdown
+def local(url):
+    if url.startswith(ORIGIN + "/"):
+        return url[len(ORIGIN):]
+    if url == ORIGIN:
+        return "/"
+    return url
+
+
+def inline(text):
+    out, pos = [], 0
+    for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*", text):
+        out.append(html.escape(text[pos:m.start()], quote=False))
+        if m.group(1):
+            url = local(m.group(2))
+            ext = url.startswith("http")
+            attrs = ' target="_blank" rel="noopener noreferrer"' if ext else ""
+            sr = '<span class="visually-hidden"> (opens in a new tab)</span>' if ext else ""
+            out.append(f'<a href="{html.escape(url)}"{attrs}>{html.escape(m.group(1), quote=False)}{sr}</a>')
+        else:
+            out.append(f"<strong>{html.escape(m.group(3), quote=False)}</strong>")
+        pos = m.end()
+    out.append(html.escape(text[pos:], quote=False))
+    return "".join(out)
+
+
+def links_only(line):
+    parts = [p.strip() for p in line.split(" · ")]
+    found = []
+    for p in parts:
+        m = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", p)
+        if not m:
+            return None
+        found.append((m.group(1), local(m.group(2))))
+    return found
+
+
+# ------------------------------------------------------------------ markdown parser
+def parse(name):
+    text = (SRC / f"{name}.md").read_text(encoding="utf-8")
+    page = {"pre": [], "h1": "", "lead": [], "crumbs": [], "sections": []}
+    cur, para_target = None, None
+    lines = text.split("\n")
+    i = 0
+    while i < len(lines):
+        line = lines[i].rstrip()
+        i += 1
+        if not line:
+            continue
+        if line.startswith("# "):
+            page["h1"] = line[2:]
+            continue
+        if line.startswith("## "):
+            cur = {"h2": line[3:], "blocks": []}
+            page["sections"].append(cur)
+            continue
+        target = cur["blocks"] if cur else None
+        if line.startswith("### "):
+            if target is None:
+                continue
+            target.append(("h3", line[4:]))
+            continue
+        if line.startswith("- "):
+            items = [line[2:]]
+            while i < len(lines) and lines[i].startswith("- "):
+                items.append(lines[i][2:].rstrip())
+                i += 1
+            if target is None:
+                page["crumbs"] = items
+            else:
+                target.append(("ul", items))
+            continue
+        m = re.fullmatch(r"\*\*(.+)\*\*", line)
+        if m and target is not None:
+            target.append(("dt", m.group(1)))
+            continue
+        lk = links_only(line)
+        if lk and target is not None:
+            target.append(("links", lk))
+            continue
+        if target is None:
+            (page["lead"] if page["h1"] else page["pre"]).append(line)
+        else:
+            target.append(("p", line))
+    return page
+
+
+def groups(blocks):
+    """Split blocks into (h3, [blocks]) groups; leading blocks get h3=None."""
+    out = [[None, []]]
+    for b in blocks:
+        if b[0] == "h3":
+            out.append([b[1], []])
+        else:
+            out[-1][1].append(b)
+    return out
+
+
+def paras(blocks):
+    return [b[1] for b in blocks if b[0] == "p"]
+
+
+def first(blocks, kind):
+    for b in blocks:
+        if b[0] == kind:
+            return b[1]
+    return None
+
+
+# ------------------------------------------------------------------ components
+def btn(label, href, kind="primary", arrow=True):
+    return f'<a class="btn btn-{kind}" href="{html.escape(href)}"><span>{html.escape(label)}</span>{ARROW if arrow else ""}</a>'
+
+
+def arrow_link(label, href, sr=""):
+    srh = f'<span class="visually-hidden"> {html.escape(sr)}</span>' if sr else ""
+    return f'<a class="arrow-link" href="{html.escape(href)}">{html.escape(label)}{srh}{ARROW}</a>'
+
+
+def eyebrow(text):
+    return f'<p class="eyebrow">{html.escape(text)}</p>' if text else ""
+
+
+def section_head(h2, eb="", lead="", link=None, hid=None):
+    idattr = f' id="{hid}"' if hid else ""
+    lead_html = f'<p class="lead">{inline(lead)}</p>' if lead else ""
+    link_html = f"<div>{arrow_link(*link)}</div>" if link else ""
+    return f'<div class="section-head"><div>{eyebrow(eb)}<h2{idattr}>{inline(h2)}</h2>{lead_html}</div>{link_html}</div>'
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40]
+
+
+def cta_section(sec, page_service=None):
+    h2 = sec["h2"]
+    m = re.match(r"^(.+?[.?])\s+(.+)$", h2)
+    title = f'{inline(m.group(1))} <span class="sub">{inline(m.group(2))}</span>' if m else inline(h2)
+    p = "".join(f"<p>{inline(x)}</p>" for x in paras(sec["blocks"]))
+    links = first(sec["blocks"], "links") or []
+    acts = []
+    for n, (label, href) in enumerate(links):
+        if href == "/contact/" and page_service:
+            href = f"/contact/?service={page_service}"
+        acts.append(btn(label, href, "primary" if n == 0 else "secondary", arrow=n == 0))
+    return (f'<section class="cta-section" aria-labelledby="cta-title"><div class="container"><div class="cta-box">'
+            f'<h2 id="cta-title">{title}</h2>{p}<div class="actions">{"".join(acts)}</div></div></div></section>')
+
+
+def card_grid(items, cols, numbered=False, linked=False, cls=""):
+    lis = []
+    for n, (h3, body, link) in enumerate(items, 1):
+        num = f'<p class="card-num">{n:02d}</p>' if numbered else ""
+        ln = arrow_link(*link) if link else ""
+        lis.append(f'<li><article class="card{" card-linked" if link else ""}{(" " + cls) if cls else ""}">{num}<h3>{inline(h3)}</h3>{body}{ln}</article></li>')
+    return f'<ul class="grid grid-{cols}" role="list">{"".join(lis)}</ul>'
+
+
+def faq(sec, eb="Questions", alt=False, split=True):
+    items = [(h, paras(b)) for h, b in groups(sec["blocks"]) if h]
+    body = "".join(f'<div class="faq-item"><h3>{inline(q)}</h3>{"".join(f"<p>{inline(a)}</p>" for a in ans)}</div>' for q, ans in items)
+    hid = "faq-title"
+    head = f'<div class="sticky">{eyebrow(eb)}<h2 id="{hid}">{inline(sec["h2"])}</h2></div>'
+    return (f'<section class="section{" section-alt" if alt else ""}" aria-labelledby="{hid}"><div class="container">'
+            f'<div class="split split-wide">{head}<div class="faq">{body}</div></div></div></section>')
+
+
+def lists_block(blocks):
+    """'What it can include' / 'What you receive' lists, plus a closing note."""
+    cols, note = [], []
+    for h, b in groups(blocks):
+        if h in ("What it can include", "What you receive"):
+            ul = first(b, "ul") or []
+            cls = "check-list" if h == "What it can include" else "dash-list"
+            cols.append(f'<div><p class="list-title">{html.escape(h)}</p><ul class="{cls}" role="list">{"".join(f"<li>{inline(x)}</li>" for x in ul)}</ul></div>')
+            note += paras(b)
+    notes = "".join(f'<p class="note">{inline(n)}</p>' for n in note)
+    return f'<div><div class="service-lists">{"".join(cols)}</div>{notes}</div>'
+
+
+# ------------------------------------------------------------------ page chrome
+def head_from(existing_html, extra=""):
+    head = re.search(r"<head>(.*?)</head>", existing_html, re.S).group(1)
+    head = re.sub(r'\s*<link rel="stylesheet" href="/css/site.css" />', "", head)
+    head = re.sub(r"\s*<!-- Without JavaScript.*?</noscript>", "", head, flags=re.S)
+    head = re.sub(r'\s*<link rel="preload" as="image" type="image/webp" href="/assets/hero/jp-co-hero-wave-poster.webp"[^>]*>', "", head)
+    head = re.sub(r'\s*<meta name="color-scheme"[^>]*>', "", head)
+    head = re.sub(r"\s*<script>\s*\(function \(\) \{\s*var d = document.documentElement.*?</script>", "", head, flags=re.S)
+    head = re.sub(r'\s*<link rel="stylesheet" href="/css/styles.css" />', "", head)
+    head = head.replace('href="/assets/brand/jp-co-lockup-on-dark.webp" />', 'href="/assets/brand/jp-co-lockup-on-light.webp" />')
+    head = re.sub(r'<meta name="theme-color" content="[^"]*" />', '<meta name="theme-color" content="#041229" />\n    <meta name="color-scheme" content="light" />', head)
+    theme = ("\n    <script>\n      (function () {\n        var d = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)').matches;\n"
+             "        try { var c = localStorage.getItem('jp-theme'); d.dataset.theme = (c === 'light' || c === 'dark') ? c : (dark ? 'dark' : 'light'); }\n"
+             "        catch (_) { d.dataset.theme = dark ? 'dark' : 'light'; }\n      })();\n    </script>")
+    css = '\n    <link rel="stylesheet" href="/css/styles.css" />'
+    head = head.replace('<link rel="manifest" href="/site.webmanifest" />', '<link rel="manifest" href="/site.webmanifest" />' + extra + css)
+    return "<head>" + head.rstrip() + "\n  </head>"
+
+
+def header(active):
+    items = "".join(
+        f'<li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{l}</a></li>' for h, l in NAV)
+    mobile = "".join(
+        f'<li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{l}</a></li>' for h, l in NAV)
+    logo = ('<picture class="logo-for-light"><source srcset="/assets/brand/jp-co-lockup-on-light.webp" type="image/webp" />'
+            '<img src="/assets/brand/jp-co-lockup-on-light.png" width="468" height="128" alt="JP &amp; Co." /></picture>'
+            )
+    return f"""<a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="JP &amp; Co. Technologies, home">{logo}</a>
+        <nav class="primary-nav" aria-label="Primary"><ul>{items}</ul></nav>
+        <div class="header-actions">
+          <a class="btn btn-primary header-cta" href="/contact/"><span>Book a scoping call</span></a>
+          <button type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open menu">{ICON["menu"]}{ICON["close"]}</button>
+        </div>
+      </div>
+    </header>
+    <nav id="mobile-navigation" class="mobile-nav" aria-label="Mobile" hidden>
+        <div class="container mobile-nav-inner">
+          <ul>{mobile}</ul>
+          <div>
+            <a class="btn btn-primary" href="/contact/"><span>Book a scoping call</span>{ARROW}</a>
+            <div class="mobile-contact"><a href="mailto:info@jpandcotech.com">info@jpandcotech.com</a></div>
+          </div>
+        </div>
+      </nav>"""
+
+
+def footer():
+    explore = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV + [("/guides/", "Guides")])
+    svc = "".join(f'<li><a href="/services/{s}/">{html.escape(n)}</a></li>' for s, n in SERVICES)
+    return f"""<footer class="site-footer on-dark">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="/" aria-label="JP &amp; Co. Technologies, home"><picture><source srcset="/assets/brand/jp-co-lockup-on-dark.webp" type="image/webp" /><img src="/assets/brand/jp-co-lockup-on-dark.png" width="468" height="128" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture></a>
+            <p>Built on vision. Driven by innovation.</p>
+          </div>
+          <nav class="footer-col" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul>{explore}</ul></nav>
+          <nav class="footer-col" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul>{svc}</ul></nav>
+          <div class="footer-col"><h2>Contact</h2><ul>
+            <li><a href="mailto:info@jpandcotech.com">{ICON["mail"]}info@jpandcotech.com</a></li>
+            <li><a href="https://www.linkedin.com/company/jp-co-technologies/" target="_blank" rel="noopener noreferrer">{ICON["linkedin"]}LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="/contact/">{ICON["pin"]}Hyderabad, Telangana, India</a></li>
+          </ul></div>
+        </div>
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> JP &amp; Co. Technologies. All rights reserved.</p>
+          <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · Hyderabad, Telangana, India</p>
+        </div>
+      </div>
+    </footer>"""
+
+
+def page_hero(eb, h1, lead, crumbs=None):
+    bc = ""
+    if crumbs:
+        lis = []
+        for c in crumbs:
+            m = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", c)
+            lis.append(f'<li><a href="{local(m.group(2))}">{html.escape(m.group(1))}</a></li>' if m else f'<li aria-current="page">{html.escape(c)}</li>')
+        bc = f'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>{"".join(lis)}</ol></nav>'
+    leads = "".join(f'<p class="hero-lead enter enter-3">{inline(x)}</p>' for x in lead)
+    return f"""<section class="page-hero on-dark" aria-labelledby="page-title">
+        <picture><source srcset="/assets/hero/jp-co-hero-wave-poster.webp" type="image/webp" /><img class="hero-media" src="/assets/hero/JP_Co_Hero_Wave_Poster.png" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
+        <div class="container page-hero-content">
+          {bc}<p class="eyebrow enter">{html.escape(eb)}</p>
+          <h1 id="page-title" class="enter enter-2">{inline(h1)}</h1>
+          {leads}
+        </div>
+      </section>"""
+
+
+def doc(path, active, main, extra_head=None):
+    if extra_head is None:
+        extra_head = '\n    <link rel="preload" as="image" type="image/webp" href="/assets/hero/jp-co-hero-wave-poster.webp" fetchpriority="high" />'
+    existing = (SITE / path).read_text(encoding="utf-8")
+    return f"""<!doctype html>
+<html lang="en">
+  {head_from(existing, extra_head)}
+  <body>
+    {header(active)}
+    <main id="main" tabindex="-1">
+      {main}
+    </main>
+    {footer()}
+    <script src="/js/main.js" defer></script>
+  </body>
+</html>
+"""
+
+
+def founder_photo(cls, lazy=True, sizes="(min-width: 1024px) 420px, 90vw", name="ram-founder-v2"):
+    ld = ' loading="lazy"' if lazy else ""
+    return (f'<picture class="{cls}"><source type="image/webp" srcset="/assets/team/{name}-480.webp 480w, /assets/team/{name}-800.webp 800w" sizes="{sizes}" />'
+            f'<img src="/assets/team/{name}-800.jpg" srcset="/assets/team/{name}-480.jpg 480w, /assets/team/{name}-800.jpg 800w" sizes="{sizes}" '
+            f'width="800" height="1000" alt="Lakshmi Narayana (Ram), CEO and Founder of JP &amp; Co. Technologies"{ld} decoding="async" /></picture>')
+
+
+PERSONAS = [
+    ("You have an idea and need a first version.",
+     "You have talked to customers and you know the problem. You need someone to agree a scope, design it properly and build something people can sign up for.",
+     ("Product Discovery Sprint", "/packages/#discovery-sprint")),
+    ("A manual process is eating your team’s week.",
+     "People copy data between tools, chase the same follow-ups and sort the same documents. Nothing is broken, but it will not scale.",
+     ("AI Workflow Pilot", "/packages/#ai-workflow-pilot")),
+    ("Your product needs AI, and users need to trust it.",
+     "Customers are asking for it and competitors have shipped something. You want one AI feature done properly, not a demo that never leaves staging.",
+     ("AI Feature Sprint", "/packages/#ai-feature-sprint")),
+]
+
+
+def personas():
+    cards = "".join(
+        f'<li><article class="card persona-card card-linked"><h3>{html.escape(h)}</h3><p>{html.escape(b)}</p>'
+        f'<p class="persona-fit">Start with: <strong>{html.escape(n)}</strong></p>{arrow_link("See the package", u, f": {n}")}</article></li>'
+        for h, b, (n, u) in PERSONAS)
+    return (f'<section class="section section-alt personas" aria-labelledby="personas-title"><div class="container">'
+            f'<p class="eyebrow eyebrow-center">Where are you now?</p><h2 id="personas-title" class="center-title">Which one sounds like you?</h2>'
+            f'<ul class="grid grid-3" role="list" style="margin-top:48px">{cards}</ul></div></section>')
+
+
+def checklist_teaser():
+    return (f'<section class="section band-dark on-dark" aria-labelledby="check-title"><div class="container split">'
+            f'<div>{eyebrow("Free checklist")}<h2 id="check-title">Is your workflow worth automating?</h2></div>'
+            f'<div><p class="lead">Answer ten yes-or-no questions about one task your team repeats. You get a score, what to fix first, and which package fits. It takes about two minutes and asks for no email.</p>'
+            f'<div class="actions" style="margin-top:28px">{btn("Take the checklist", "/checklist/")}</div></div></div></section>')
+
+
+LOOP_SVG = ('<svg class="loop-svg" viewBox="0 0 240 240" role="img" aria-label="The JP &amp; Co. process: Discover, Design, Build, Improve, then back to Discover">'
+            '<defs><marker id="loop-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--gold)"/></marker></defs>'
+            '<circle cx="120" cy="120" r="84" fill="none" stroke="var(--gold)" stroke-width="1"/>'
+            + "".join(f'<path d="{d}" fill="none" stroke="var(--gold)" stroke-width="1.2" marker-end="url(#loop-arrow)"/>' for d in
+                      ["M150 42 A84 84 0 0 1 198 90", "M198 150 A84 84 0 0 1 150 198", "M90 198 A84 84 0 0 1 42 150", "M42 90 A84 84 0 0 1 90 42"])
+            + "".join(f'<g><circle cx="{x}" cy="{y}" r="30" fill="var(--raised)" stroke="var(--accent)" stroke-width="1.2"/>'
+                      f'<text x="{x}" y="{y - 3}" text-anchor="middle" font-size="8" font-weight="600" letter-spacing="1" fill="var(--accent)" font-family="Inter Variable, Inter, sans-serif">{n:02d}</text>'
+                      f'<text x="{x}" y="{y + 10}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text)" font-family="Inter Variable, Inter, sans-serif">{w}</text></g>'
+                      for n, (x, y, w) in enumerate([(120, 36, "Discover"), (204, 120, "Design"), (120, 204, "Build"), (36, 120, "Improve")], 1))
+            + '<text x="120" y="112" text-anchor="middle" font-size="8" letter-spacing="2" fill="var(--accent)" font-family="Inter Variable, Inter, sans-serif">THE</text>'
+            + '<text x="120" y="134" text-anchor="middle" font-size="20" font-style="italic" fill="var(--text)" font-family="Playfair Display Variable, Playfair Display, serif">JP &amp; Co.</text></svg>')
+
+CHECK_QS = [
+    "Does the task happen at least once a week?",
+    "Do people follow roughly the same steps each time?",
+    "Does it involve copying information between two or more tools?",
+    "Is the information mostly digital: emails, forms, PDFs or spreadsheets?",
+    "Do the tools involved have integrations or an API? Most CRMs, Google Workspace, Microsoft 365, Shopify and Xero do.",
+    "Would a mistake be caught before it caused real harm, for example by a person checking it?",
+    "Does it take more than three hours a week across the team?",
+    "Is there one person who owns the process and can answer questions about it?",
+    "Do delays in this task cost you money or customers, such as slow replies to leads or late invoices?",
+    "Could you explain the steps to a new hire in under ten minutes?",
+]
+
+
+def checklist_page():
+    items = "".join(
+        f'<li class="check-q"><fieldset><legend><span class="q-num">{n:02d}</span>{html.escape(q)}</legend>'
+        f'<div class="q-opts"><label><input type="radio" name="q{n}" value="1" required /> Yes</label>'
+        f'<label><input type="radio" name="q{n}" value="0" /> No</label></div></fieldset></li>'
+        for n, q in enumerate(CHECK_QS, 1))
+    form = (f'<section class="section section-alt" aria-label="Checklist"><div class="container narrow">'
+            f'<form class="checklist" data-checklist novalidate><ol class="check-list-q" role="list">{items}</ol>'
+            f'<p class="form-note" data-check-error hidden role="alert">Please answer all ten questions.</p>'
+            f'<div class="actions" style="margin-top:32px"><button type="submit" class="btn btn-primary"><span>See my result</span>{ARROW}</button></div></form>'
+            f'<div class="check-result" data-check-result tabindex="-1" hidden></div></div></section>')
+    main = (page_hero("Free checklist", "Is your workflow worth automating?",
+                      ["Pick one task your team repeats and answer ten yes-or-no questions. Your answers stay in your browser. Nothing is sent or stored."],
+                      ["[Home](https://www.jpandcotech.com/)", "Checklist"])
+            + form)
+    out = doc("checklist/index.html", "", main)
+    return out.replace('<script src="/js/main.js" defer></script>', '<script src="/js/main.js" defer></script>\n    <script src="/js/checklist.js" defer></script>')
+
+
+from product_art import art_svg
+PRODUCTS = [
+    ("andhrapatham", "Andhrapatham", "News app", "AP",
+     "A digital news platform for regional news and information, designed for quick reading on mobile."),
+    ("godownwala", "GodownWala", "Inventory", "GW",
+     "Stock, orders, billing and day-to-day operations in one place, for businesses that run a godown or warehouse."),
+    ("hospital-hub", "Hospital Hub", "Health app", "HH",
+     "A digital platform that streamlines hospital and healthcare operations."),
+    ("ap-dandora", "AP Dandora", "News app", "AD",
+     "A news platform focused on timely regional news and updates from Andhra Pradesh."),
+    ("meebuddy", "MeeBuddy", "Shopping", "MB",
+     "Local shopping, daily needs, services, a farm market and local jobs for towns and villages in Andhra Pradesh.",
+     "https://meebuddy.com/"),
+    ("livebreak", "LiveBreak", "News app", "LB",
+     "A personalised news feed with local and topic feeds, short video clips, groups and reader-submitted stories.",
+     "https://livebreak.co/"),
+    ("careercova", "CareerCova", "Careers", "CC",
+     "Job listings, career guidance, resume and interview tools, and study-abroad support in one place.",
+     "https://careercova.com/"),
+]
+PRODUCT_ICON = {
+    "News app": '<path d="M5 5h11v14H6a1 1 0 0 1-1-1V5Z"/><path d="M16 9h3v9a1 1 0 0 1-1 1h-2"/><path d="M8 9h5M8 12h5M8 15h3"/>',
+    "Inventory": '<path d="M3 9 12 4l9 5v10H3V9Z"/><path d="M7 19v-6h10v6"/><path d="M7 16h10"/>',
+    "Shopping": '<path d="M5 9h14l-1.5 10h-11Z"/><path d="M9 9a3 3 0 0 1 6 0"/>',
+    "Careers": '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6h6v2M4 13h16"/>',
+    "Health app": '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>',
+}
+
+
+def partner_section():
+    return (f'<section class="section partner-band" aria-labelledby="partner-title"><div class="container split">'
+            f'<div>{eyebrow("Core partner")}<h2 id="partner-title"><span class="partner-mark" aria-hidden="true">{{A·Z}}</span> AZLogic Solutions</h2></div>'
+            f'<div><p class="lead">AZLogic Solutions is our core technology partner, based in Mesa, Arizona. They build custom web and mobile software, AI agents, cloud and cybersecurity for startups and growing companies.</p>'
+            f'<p class="muted" style="margin-top:16px">We work together on client projects.</p>'
+            f'<div style="margin-top:24px"><a class="arrow-link" href="https://azlogicsolutions.com/" target="_blank" rel="noopener noreferrer">Visit AZLogic Solutions<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a></div></div>'
+            f'</div></section>')
+
+
+def products_section():
+    cards = []
+    for n, (slug_, name, cat, mono, desc, *url) in enumerate(PRODUCTS, 1):
+        icon = f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{PRODUCT_ICON[cat]}</svg>'
+        cards.append(
+            f'<li id="product-{slug_}"><article class="card product-card card-linked">'
+            f'<div class="product-media on-dark">{art_svg(slug_, name)}<span class="product-num" aria-hidden="true">{n:02d}</span></div>'
+            f'<div class="product-body"><p class="product-cat">Client project · {html.escape(cat)}</p><h3>{html.escape(name)}</h3><p>{html.escape(desc)}</p>'
+            + (f'<a class="arrow-link" href="{url[0]}" target="_blank" rel="noopener noreferrer">Visit {html.escape(name)}<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a>' if url
+               else arrow_link("Start a similar project", "/contact/?service=saas-software-engineering", f": like {name}"))
+            + '</div></article></li>')
+    cards.append('<li><article class="card product-card product-next card-linked"><div class="product-media product-media-next" aria-hidden="true">'
+                 f'<span class="product-num">{len(PRODUCTS) + 1:02d}</span><span class="next-plus">+</span></div>'
+                 '<div class="product-body"><p class="product-cat">Your project</p><h3>Your app could be next</h3>'
+                 '<p>Tell us what you want to build. We reply with a scope, a timeline and a fixed price.</p>'
+                 + arrow_link("Book a scoping call", "/contact/", "") + '</div></article></li>')
+    return (f'<section class="section section-alt" id="products" aria-labelledby="products-title"><div class="container">'
+            f'{section_head("Apps we’ve built for clients", "Client work", "Products JP & Co. designed and built for our clients. All of them are live and in use today.", hid="products-title")}'
+            f'<ul class="grid grid-4 product-grid" role="list">{"".join(cards)}</ul></div></section>')
+
+
+# ------------------------------------------------------------------ pages
+PROMISES = [
+    ("Estimates after discovery", "You get a price once we understand the problem, not before."),
+    ("Nothing moves on without you", "Each step ends with something you approve before the next begins."),
+    ("Changes agreed in writing", "If scope, time or budget needs to change, we agree it first."),
+]
+LOOP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg>'
+CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.4 7.5 9.5 4.3-1.1 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>'
+
+
+def process_timeline(process):
+    lk = first(process["blocks"], "links")[0]
+    lis = []
+    steps = [(h, b) for h, b in groups(process["blocks"]) if h]
+    for n, (h, b) in enumerate(steps, 1):
+        ps = [x[1] for x in b if x[0] == "p"]
+        time_, purpose = ps[0], ps[1]
+        part = ps[2] if len(ps) > 2 else ""
+        recv = first(b, "ul") or []
+        loop = ""
+        if n == len(steps) and "Then we go back to Discover" in part:
+            part = part.replace(" Then we go back to Discover for the next release.", "")
+            loop = f'<p class="tl-loop">{LOOP_ICON}<span>Then back to Discover for the next release</span></p>'
+        lis.append(
+            f'<li class="tl-step"><div class="tl-node" aria-hidden="true"><span>{n:02d}</span></div>'
+            f'<article class="tl-card" aria-labelledby="step-{n}-title">'
+            f'<p class="tl-meta"><span>Step {n:02d}</span><span class="tl-time">{html.escape(time_)}</span></p>'
+            f'<h3 id="step-{n}-title">{html.escape(h)}</h3><p class="tl-purpose">{inline(purpose)}</p>'
+            f'<p class="tl-sub">You receive</p><ul class="check-list tl-list" role="list">{"".join(f"<li>{inline(x)}</li>" for x in recv)}</ul>'
+            f'<p class="tl-sub">Your part</p><p class="tl-part">{inline(part)}</p>{loop}</article></li>')
+    promises = "".join(f'<li><span class="tl-p-icon">{CHECK_ICON}</span><div><strong>{html.escape(t)}</strong><p>{html.escape(d)}</p></div></li>' for t, d in PROMISES)
+    return (f'<section class="section section-alt" id="process" aria-labelledby="process-title"><div class="container">'
+            f'{section_head(process["h2"], "The JP & Co.", paras(process["blocks"])[0], (lk[0], lk[1]), "process-title")}'
+            f'<ol class="timeline" role="list">{"".join(lis)}</ol>'
+            f'<ul class="tl-promises" role="list">{promises}</ul>'
+            f'<div class="tl-cta">{btn("Book a scoping call", "/contact/")}</div></div></section>')
+
+
+def home():
+    p = parse("home")
+    S = {x["h2"]: x for x in p["sections"]}
+    glance = S["JP & Co. at a glance"]
+    services = S["What does JP & Co. do?"]
+    industries = S["Which industries has JP & Co. built for?"]
+    process = S["How does a project with JP & Co. work?"]
+    why = S["Why do teams choose JP & Co.?"]
+    questions = S["Questions about JP & Co."]
+    close = p["sections"][-1]
+    hero = f"""<section class="hero on-dark" aria-labelledby="hero-title">
+        <picture><source srcset="/assets/hero/jp-co-hero-wave-poster.webp" type="image/webp" /><img class="hero-media" src="/assets/hero/JP_Co_Hero_Wave_Poster.png" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
+        <video id="hero-video" class="hero-media" aria-hidden="true" hidden muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"
+               poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-1080p.mp4" width="1920" height="1080"></video>
+        <div class="container hero-content">
+          <p class="hero-tagline enter">{html.escape(p["pre"][0])}</p>
+          <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation,</span> <span>product design and</span> <span>software studio</span></h1>
+          <p class="hero-lead enter enter-3">{inline(p["lead"][0])}</p>
+          <div class="actions enter enter-4">{btn("Book a scoping call", "/contact/")}{btn("See our packages", "/packages/", "secondary", False)}</div>
+          <ul class="hero-facts enter enter-4" role="list"><li>Founder-led</li><li>Hyderabad, India</li><li>Fixed scope, fixed price</li><li>Your code, your accounts</li><li>7 client apps live</li></ul>
+        </div>
+        <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
+      </section>"""
+    gb = glance["blocks"]
+    rows, i = [], 0
+    while i < len(gb):
+        if gb[i][0] == "dt" and i + 1 < len(gb):
+            rows.append(f'<div><dt>{html.escape(gb[i][1])}</dt><dd>{inline(gb[i + 1][1])}</dd></div>')
+            i += 2
+            continue
+        i += 1
+    gp = [b[1] for b in gb if b[0] == "p"][0]
+    gl = first(gb, "links")
+    glance_html = (f'<section class="section" id="at-a-glance" aria-labelledby="glance-title"><div class="container split">'
+                   f'<div class="sticky">{eyebrow("Who we are")}<h2 id="glance-title">{inline(glance["h2"])}</h2>'
+                   f'<p class="lead" style="margin-top:20px">{inline(gp)}</p><div style="margin-top:20px">{arrow_link(*gl[0])}</div></div>'
+                   f'<dl class="facts">{"".join(rows)}</dl></div></section>')
+    items = []
+    for (slugname, name), (h, b) in zip(SERVICES, [g for g in groups(services["blocks"]) if g[0]]):
+        body = "".join(f"<p>{inline(x)}</p>" for x in paras(b) if not x.startswith("Details:"))
+        items.append((h, body, ("See what’s included", f"/services/{slugname}/", f"about {name}")))
+    svc_html = (f'<section class="section" id="services" aria-labelledby="services-title"><div class="container">'
+                f'{section_head(services["h2"], "Services", paras(services["blocks"])[0], ("See our services", "/services/"), "services-title")}'
+                f'{card_grid(items, 4, numbered=True)}</div></section>')
+    ind = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(industries["blocks"]) if h]
+    ind_html = (f'<section class="section" id="industries" aria-labelledby="industries-title"><div class="container">'
+                f'{section_head(industries["h2"], "Industries", paras(industries["blocks"])[0], hid="industries-title")}'
+                f'{card_grid(ind, 3, cls="card-rule")}</div></section>')
+    proc_html = process_timeline(process)
+    wy = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(why["blocks"]) if h]
+    cmp_rows = [
+        ("Who leads the work", "The founder, a product designer", "One person, usually design or code", "Account managers and rotating teams"),
+        ("Pricing", "Fixed price per package, in writing", "Often hourly", "Retainers or large fixed bids"),
+        ("Design and build", "Same team, start to finish", "Often split between people", "Separate departments"),
+        ("Ownership", "Your repository and accounts from day one", "Varies", "Varies, sometimes at handover"),
+        ("Time zones", "India, with calls in your business hours", "Varies", "Varies"),
+    ]
+    table = ('<div class="compare-wrap"><table class="compare"><caption>How JP &amp; Co. compares with typical alternatives</caption>'
+             '<thead><tr><th scope="col"><span class="visually-hidden">Criterion</span></th><th scope="col" class="is-us">JP &amp; Co.</th>'
+             '<th scope="col">Typical freelancer</th><th scope="col">Typical large agency</th></tr></thead><tbody>'
+             + "".join(f'<tr><th scope="row">{html.escape(a)}</th><td class="is-us">{html.escape(b)}</td><td>{html.escape(c_)}</td><td>{html.escape(d)}</td></tr>' for a, b, c_, d in cmp_rows)
+             + '</tbody></table></div>')
+    why_html = (f'<section class="section" id="why" aria-labelledby="why-title"><div class="container">'
+                f'{section_head(why["h2"], "Why JP & Co.", hid="why-title")}{card_grid(wy, 4, cls="card-rule")}{table}</div></section>')
+    gitems = [(t, f"<p>{inline(d)}</p>", ("Read the guide", f"/guides/{s}/", f": {t}")) for s, _, t, d in GUIDES]
+    guides_html = (f'<section class="section" id="guides" aria-labelledby="guides-title"><div class="container">'
+                   f'{section_head("Guides for buyers", "Guides", "Plain answers to the questions businesses ask before hiring.", ("See all guides", "/guides/"), "guides-title")}'
+                   f'{card_grid(gitems, 2)}</div></section>')
+    return doc("index.html", "/", hero + glance_html + personas() + svc_html + products_section() + ind_html + proc_html + why_html
+               + checklist_teaser() + guides_html + faq(questions, alt=True) + partner_section() + cta_section(close))
+
+
+def services_hub():
+    p = parse("services")
+    blocks = p["sections"][:4]
+    start, questions, close = p["sections"][4:]
+    index = "".join(f'<li><a href="#{s}"><span>{n:02d}</span>{html.escape(name)}</a></li>' for n, (s, name) in enumerate(SERVICES, 1))
+    out = []
+    for n, ((s, name), sec) in enumerate(zip(SERVICES, blocks), 1):
+        intro = paras([b for b in sec["blocks"] if True])[0]
+        acts = (arrow_link("Ask about this service", f"/contact/?service={s}", f": {name}")
+                + arrow_link("See what’s included", f"/services/{s}/", f"about {name}"))
+        lists = [b for b in sec["blocks"]]
+        # drop the intro paragraph and links; keep lists and note
+        rest = lists[2:] if lists and lists[0][0] == "p" else lists
+        out.append(f'<article class="service-block" id="{s}" aria-labelledby="{s}-title"><div>'
+                   f'<p class="card-num">{n:02d}</p><h2 id="{s}-title">{inline(sec["h2"])}</h2>'
+                   f'<p class="intro">{inline(intro)}</p><div class="actions">{acts}</div></div>{lists_block(rest)}</article>')
+    sp = paras(start["blocks"])
+    start_html = (f'<section class="section section-alt" aria-labelledby="start-title"><div class="container split">'
+                  f'<div>{eyebrow("How engagements start")}<h2 id="start-title">{inline(start["h2"])}</h2></div>'
+                  f'<div class="prose">{"".join(f"<p>{inline(x)}</p>" for x in sp)}</div></div></section>')
+    main = (page_hero("Services", p["h1"], p["lead"])
+            + f'<nav class="service-index" aria-label="Services on this page"><div class="container"><ul>{index}</ul></div></nav>'
+            + f'<section class="section" aria-label="Services"><div class="container">{"".join(out)}</div></section>'
+            + start_html + faq(questions) + cta_section(close))
+    return doc("services/index.html", "/services/", main)
+
+
+def service_page(s, num, name):
+    p = parse(s)
+    overview, signs, scope, runs, questions, related, close = p["sections"]
+    ov = (f'<section class="section" aria-labelledby="overview-title"><div class="container split">'
+          f'<div class="sticky">{eyebrow("Overview")}<h2 id="overview-title">{inline(overview["h2"])}</h2></div>'
+          f'<div class="prose">{"".join(f"<p>{inline(x)}</p>" for x in paras(overview["blocks"]))}</div></div></section>')
+    sg_items = first(signs["blocks"], "ul")
+    sg = (f'<section class="section section-alt" aria-labelledby="signs-title"><div class="container">'
+          f'{section_head(signs["h2"], "A good fit when", hid="signs-title")}'
+          f'<ul class="grid grid-3" role="list">{"".join(f"<li><div class=\"card card-rule\"><p>{inline(x)}</p></div></li>" for x in sg_items)}</ul></div></section>')
+    scope_p = paras(scope["blocks"])[0]
+    scope_link = first(scope["blocks"], "links")[0]
+    rest = [b for b in scope["blocks"] if b[0] not in ("links",)][1:]
+    sc = (f'<section class="section" aria-labelledby="scope-title"><div class="container service-block">'
+          f'<div>{eyebrow("Scope")}<h2 id="scope-title">{inline(scope["h2"])}</h2><p class="intro muted">{inline(scope_p)}</p>'
+          f'<div class="actions">{btn(scope_link[0], f"/contact/?service={s}")}</div></div>{lists_block(rest)}</div></section>')
+    steps = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(runs["blocks"]) if h]
+    rl = first(runs["blocks"], "links")[0]
+    rn = (f'<section class="section section-alt" aria-labelledby="runs-title"><div class="container">'
+          f'{section_head(runs["h2"], "How it runs", link=(rl[0], rl[1]), hid="runs-title")}'
+          f'<div class="steps">{card_grid(steps, 4, numbered=True, cls="card-rule")}</div></div></section>')
+    rel_links = first(related["blocks"], "ul")
+    rel_items = []
+    for item in rel_links:
+        m = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", item)
+        rel_items.append((m.group(1), "", ("See what’s included", local(m.group(2)), f"about {m.group(1)}")))
+    rel = (f'<section class="section section-alt" aria-labelledby="related-title"><div class="container">'
+           f'{section_head(related["h2"], "Related services", paras(related["blocks"])[0], hid="related-title")}'
+           f'{card_grid(rel_items, 3)}</div></section>')
+    main = (page_hero(f"Services · {num:02d}", p["h1"], p["lead"], p["crumbs"]) + ov + sg + sc + rn
+            + faq(questions) + rel + cta_section(close, s))
+    return doc(f"services/{s}/index.html", "/services/", main)
+
+
+def approach():
+    p = parse("approach")
+    steps_sec, rules, close = p["sections"]
+    gs = groups(steps_sec["blocks"])
+    steps, cur = [], None
+    for h, b in gs[1:]:
+        if h in ("What happens", "Outputs", "What to expect"):
+            cur["parts"].append((h, b))
+        else:
+            cur = {"h": h, "intro": paras(b), "parts": []}
+            steps.append(cur)
+    arts = []
+    for n, st in enumerate(steps, 1):
+        cols = []
+        for h, b in st["parts"]:
+            ul = first(b, "ul")
+            if ul:
+                cls = "check-list" if h == "What happens" else "dash-list"
+                cols.append(f'<div><p class="list-title">{h}</p><ul class="{cls}" role="list">{"".join(f"<li>{inline(x)}</li>" for x in ul)}</ul></div>')
+            else:
+                note = " ".join(paras(b))
+                expect = f'<p class="note"><span><strong>{h}.</strong> {inline(note)}</span></p>'
+        arts.append(f'<article class="service-block" aria-labelledby="step-{n}"><div><p class="card-num">Step {n:02d}</p>'
+                    f'<h3 id="step-{n}" class="h2-like">{inline(st["h"])}</h3><p class="intro">{inline(st["intro"][0])}</p></div>'
+                    f'<div><div class="service-lists">{"".join(cols)}</div>{expect}</div></article>')
+    steps_html = (f'<section class="section" aria-labelledby="steps-title"><div class="container">'
+                  f'{section_head(steps_sec["h2"], "The process", paras(steps_sec["blocks"])[0], hid="steps-title")}'
+                  f'{"".join(arts)}</div></section>')
+    ritems = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(rules["blocks"]) if h]
+    rules_html = (f'<section class="section section-alt" aria-labelledby="rules-title"><div class="container">'
+                  f'{section_head(rules["h2"], "Working principles", hid="rules-title")}{card_grid(ritems, 4, cls="card-rule")}</div></section>')
+    return doc("approach/index.html", "/approach/", page_hero("Approach", p["h1"], p["lead"]) + steps_html + rules_html + cta_section(close))
+
+
+def about():
+    p = parse("about")
+    mission, founder, principles, direction, facts, values, close = p["sections"]
+    mp = paras(mission["blocks"])[0]
+    card = ('<aside class="person-card on-dark" aria-label="Leadership">'
+            '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" /></picture>'
+            '<p class="eyebrow">Leadership</p><h3>Lakshmi Narayana (Ram)</h3><p>CEO &amp; Founder</p><p>Product designer · AI, SaaS &amp; B2B products</p><ul>'
+            '<li><a href="mailto:info@jpandcotech.com">info@jpandcotech.com</a></li>'
+            '<li><a href="https://hellouxram.com/" target="_blank" rel="noopener noreferrer">Portfolio: hellouxram.com<span class="visually-hidden"> (opens in a new tab)</span></a></li>'
+            '<li><a href="https://www.linkedin.com/in/uxram" target="_blank" rel="noopener noreferrer">LinkedIn: in/uxram<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></aside>')
+    mission_html = (f'<section class="section" aria-labelledby="mission-title"><div class="container split">'
+                    f'<div>{eyebrow("Mission")}<h2 id="mission-title">{inline(mission["h2"])}</h2><p class="lead" style="margin-top:20px">{inline(mp)}</p></div>{card}</div></section>')
+    fb = founder["blocks"]
+    fparas = [b[1] for b in fb if b[0] == "p"]
+    # timeline: dt followed by p "role · date"
+    tl, i = [], 0
+    while i < len(fb):
+        if fb[i][0] == "dt":
+            role, _, meta = fb[i + 1][1].partition(" · ")
+            tl.append(f'<div><dt>{html.escape(fb[i][1])}</dt><dd>{inline(role)}<span class="meta">{inline(meta)}</span></dd></div>')
+            i += 2
+            continue
+        i += 1
+    bio = [x for x in fparas if " · " not in x or x.startswith("See")]
+    bio_main = [x for x in bio if not x.startswith("See his")]
+    see = [x for x in bio if x.startswith("See his")]
+    founder_html = (f'<section class="section section-alt" aria-labelledby="founder-title"><div class="container split">'
+                    f'<div class="sticky">{eyebrow("The founder")}<h2 id="founder-title">{inline(founder["h2"])}</h2>'
+                    f'</div>'
+                    f'<div><div class="prose">{"".join(f"<p>{inline(x)}</p>" for x in bio_main)}</div>'
+                    f'<dl class="facts" style="margin-top:36px">{"".join(tl)}</dl>'
+                    f'<p class="prose muted" style="margin-top:20px">{"".join(inline(x) for x in see)}</p></div></div></section>')
+    pitems = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(principles["blocks"]) if h]
+    principles_html = (f'<section class="section band-dark on-dark" aria-labelledby="principles-title"><div class="container">'
+                       f'{section_head(principles["h2"], "How we design", paras(principles["blocks"])[0], hid="principles-title")}'
+                       f'{card_grid(pitems, 3, cls="card-rule")}</div></section>')
+    direction_html = (f'<section class="section" aria-labelledby="direction-title"><div class="container split">'
+                      f'<div>{eyebrow("Direction")}<h2 id="direction-title">{inline(direction["h2"])}</h2></div>'
+                      f'<div class="prose">{"".join(f"<p>{inline(x)}</p>" for x in paras(direction["blocks"]))}</div></div></section>')
+    fbk, rows, i = facts["blocks"], [], 0
+    while i < len(fbk):
+        if fbk[i][0] == "dt":
+            val = fbk[i + 1][1]
+            if fbk[i][1] == "Contact":
+                val_html = '<a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>'
+            else:
+                val_html = inline(val)
+            rows.append(f'<div><dt>{html.escape(fbk[i][1])}</dt><dd>{val_html}</dd></div>')
+            i += 2
+            continue
+        i += 1
+    facts_html = (f'<section class="section section-alt" aria-labelledby="facts-title"><div class="container split">'
+                  f'<div>{eyebrow("At a glance")}<h2 id="facts-title">{inline(facts["h2"])}</h2></div><dl class="facts">{"".join(rows)}</dl></div></section>')
+    vitems = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(values["blocks"]) if h]
+    values_html = (f'<section class="section" aria-labelledby="values-title"><div class="container">'
+                   f'{section_head(values["h2"], "Values", hid="values-title")}{card_grid(vitems, 4, cls="card-rule")}</div></section>')
+    main = (page_hero("About", p["h1"], p["lead"]) + mission_html + founder_html + principles_html + direction_html
+            + facts_html + values_html + cta_section(close))
+    return doc("about/index.html", "/about/", main)
+
+
+def contact():
+    p = parse("contact")
+    direct = p["sections"][0]
+    intro = paras(direct["blocks"])[0]
+    rows = [
+        ("Email", f'<a href="mailto:info@jpandcotech.com">{ICON["mail"]}info@jpandcotech.com</a>'),
+        ("Website", f'<a href="https://www.jpandcotech.com/">{ICON["globe"]}www.jpandcotech.com</a>'),
+        ("LinkedIn", f'<a href="https://www.linkedin.com/company/jp-co-technologies/" target="_blank" rel="noopener noreferrer">{ICON["linkedin"]}JP &amp; Co. Technologies<span class="visually-hidden"> (opens in a new tab)</span></a>'),
+        ("Location", f'<span>{ICON["pin"]}Hyderabad, Telangana, India</span>'),
+    ]
+    dl = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
+    opts = ('<optgroup label="Packages">' + "".join(f'<option value="{html.escape(k["name"])}">{html.escape(k["name"])}</option>' for k in PACKAGES) + '</optgroup>'
+            + '<optgroup label="Services">' + "".join(f'<option value="{html.escape(n)}">{html.escape(n)}</option>' for _, n in SERVICES) + '</optgroup>'
+            + '<option value="Something else">Something else</option>')
+    def sel(name, label, choices):
+        o = "".join(f'<option value="{html.escape(x)}">{html.escape(x)}</option>' for x in choices)
+        return (f'<div class="field"><label for="contact-{name}">{label}<span class="opt">(optional)</span></label>'
+                f'<select id="contact-{name}" name="{name}"><option value="" selected>Select</option>{o}</select></div>')
+    qual = ('<div class="form-row">' + sel("region", "Where are you based?", ["United States or Canada", "United Kingdom", "Europe", "Middle East", "India", "Somewhere else"])
+            + sel("timeline", "When do you want to start?", ["Within a month", "In 1 to 3 months", "Later", "Not sure yet"]) + '</div>'
+            + '<div class="form-row">' + sel("budget", "Budget range (USD)", ["Under $5,000", "$5,000 to $15,000", "$15,000 to $50,000", "Over $50,000", "Not sure yet"]) + '<div></div></div>')
+    req = '<span class="req" aria-hidden="true">*</span>'
+    form = f"""<div class="form-card">
+            {eyebrow("Enquiry")}<h2 id="form-title" style="font-size:clamp(1.75rem,2.6vw,2.25rem);margin-bottom:28px">Tell us about your project</h2>
+            <form class="form" data-contact-form data-endpoint="https://script.google.com/macros/s/AKfycbxdpTSaHYemcBLRxAvbVGmW_8usjD32BVrr5jE8A-ooOKffn0WNlXpHwS3hkiSFXtQ_1A/exec" action="https://script.google.com/macros/s/AKfycbxdpTSaHYemcBLRxAvbVGmW_8usjD32BVrr5jE8A-ooOKffn0WNlXpHwS3hkiSFXtQ_1A/exec" method="POST" novalidate aria-labelledby="form-title">
+              <p class="form-note" data-required-note>Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+              <div class="form-row">
+                <div class="field"><label for="contact-name">Name{req}</label><input id="contact-name" name="name" type="text" autocomplete="name" required aria-invalid="false" /></div>
+                <div class="field"><label for="contact-email">Email{req}</label><input id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-invalid="false" /></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="contact-business">Business<span class="opt">(optional)</span></label><input id="contact-business" name="business" type="text" autocomplete="organization" /></div>
+                <div class="field"><label for="contact-projectType">Project type{req}</label><select id="contact-projectType" name="projectType" required aria-invalid="false"><option value="" selected>Select a project type</option>{opts}</select></div>
+              </div>
+              {qual}
+              <div class="field"><label for="contact-details">Project details{req}</label><p id="contact-details-hint" class="hint">What are you trying to achieve, and what is getting in the way?</p><textarea id="contact-details" name="details" rows="6" required aria-invalid="false" aria-describedby="contact-details-hint"></textarea></div>
+              <div class="honeypot" aria-hidden="true"><label for="contact-hpField">Leave this field empty</label><input id="contact-hpField" name="hpField" type="text" tabindex="-1" autocomplete="off" /></div>
+              <p class="form-note"><strong>Privacy: </strong>The details you share are used only to respond to your enquiry. Submissions are emailed to us through Google and are not used for marketing. See our <a href="/privacy/">Privacy Policy</a>.</p>
+              <div><button type="submit" class="btn btn-primary"><span class="label">Send enquiry</span>{ARROW}</button></div>
+              <div class="status" tabindex="-1" aria-live="polite"></div>
+            </form>
+          </div>"""
+    main = (page_hero("Contact", p["h1"], p["lead"])
+            + f'<section class="section section-alt" aria-label="Contact details and enquiry form"><div class="container contact-grid">'
+            + f'<div>{eyebrow("Direct")}<h2 style="font-size:clamp(1.75rem,2.6vw,2.25rem)">{inline(direct["h2"])}</h2><p class="muted" style="margin-top:14px">{inline(intro)}</p><dl class="contact-list">{dl}</dl></div>'
+            + form + "</div></section>")
+    return doc("contact/index.html", "/contact/", main)
+
+
+def legal(name, path, title, eb="Legal", eff="Effective from 30 November 2026", crumbs=None, active="", after=""):
+    p = parse(name)
+    toc, body = [], []
+    for sec in p["sections"]:
+        sid = slug(sec["h2"])
+        toc.append(f'<li><a href="#{sid}">{inline(sec["h2"])}</a></li>')
+        parts, blocks, i = [], sec["blocks"], 0
+        while i < len(blocks):
+            k, v = blocks[i]
+            if k == "p":
+                parts.append(f"<p>{inline(v)}</p>")
+            elif k == "ul":
+                parts.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in v) + "</ul>")
+            elif k == "h3":
+                parts.append(f"<h3>{inline(v)}</h3>")
+            elif k == "dt":
+                parts.append(f"<p><strong>{inline(v)}</strong></p>")
+            elif k == "links":
+                parts.append("<p>" + " · ".join(f'<a href="{h}">{html.escape(t)}</a>' for t, h in v) + "</p>")
+            i += 1
+        body.append(f'<section class="legal-section" id="{sid}" aria-labelledby="{sid}-t"><h2 id="{sid}-t">{inline(sec["h2"])}</h2>{"".join(parts)}</section>')
+    main = (page_hero(eb, p["h1"], p["lead"], crumbs)
+            + f'<section class="section" aria-label="{html.escape(title)}"><div class="container legal">'
+            + f'<nav class="toc" aria-label="On this page"><div class="sticky">{eyebrow("On this page")}<ol>{"".join(toc)}</ol><p class="muted" style="margin-top:20px;font-size:.875rem">{eff}</p></div></nav>'
+            + f'<div>{"".join(body)}</div></div></section>' + after)
+    return doc(path, active, main)
+
+
+def not_found():
+    main = ('<section class="not-found"><div class="container"><p class="eyebrow">Error 404</p><h1>This page could not be found.</h1>'
+            '<p>The link may be out of date, or the page may have moved.</p>'
+            f'<div class="actions">{btn("Go to the homepage", "/")}{btn("Book a scoping call", "/contact/", "secondary", False)}</div></div></section>')
+    return doc("404.html", "", main, "")
+
+
+# ------------------------------------------------------------------ growth pages (packages, guides)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from growth_content import PACKAGES, ZONES, PKG_FAQ
+
+GUIDES = [
+    ("ai-automation-cost", "guide-ai-automation-cost", "How much does AI workflow automation cost in 2026?",
+     "Build and running costs for small and mid-sized businesses, what moves the price, and questions to ask a vendor."),
+    ("outsource-mvp-india", "guide-outsource-mvp-india", "Outsourcing MVP development to India: a buyer's checklist",
+     "Rates, contracts, time zones and warning signs for founders building a first version with a team in India."),
+]
+
+
+def pkg_card(k, full=True):
+    items = "".join(f"<li>{inline(x)}</li>" for x in k["includes"]) if full else ""
+    body = (f'<p class="pkg-meta"><span>{html.escape(k["time"])}</span></p><p>{inline(k["line"])}</p>'
+            + (f'<p class="muted"><strong>For:</strong> {inline(k["for"])}</p><p class="list-title" style="margin-top:20px">What you get</p>'
+               f'<ul class="check-list" role="list" style="margin-top:12px">{items}</ul><p class="muted"><strong>Typical uses:</strong> {inline(k["examples"])}</p>' if full else ""))
+    link = (("Ask about this package", f"/contact/?package={k['slug']}", f": {k['name']}") if full
+            else ("See what’s included", f"/packages/#{k['slug']}", f"in {k['name']}"))
+    return k["name"], body, link
+
+
+def packages_teaser():
+    picks = [k for k in PACKAGES if k["slug"] in ("ai-workflow-pilot", "ai-knowledge-assistant", "ux-audit")]
+    items = [pkg_card(k, False) for k in picks]
+    return (f'<section class="section" aria-labelledby="packages-title"><div class="container">'
+            f'{section_head("Fixed-scope packages", "Packages", "Set scope, set timeline and a fixed price agreed before work starts. Built for teams in the US, UK, Europe and the Middle East.", ("See all six packages", "/packages/"), "packages-title")}'
+            f'{card_grid(items, 3)}</div></section>')
+
+
+def packages_page():
+    cards = []
+    for n, k in enumerate(PACKAGES, 1):
+        _, body, link = pkg_card(k)
+        cards.append(f'<li id="{k["slug"]}"><article class="card"><p class="card-num">{n:02d}</p><h2 class="h3-like">{html.escape(k["name"])}</h2>{body}'
+                     f'<div style="margin-top:auto;padding-top:24px">{btn(link[0], link[1])}</div></article></li>')
+    grid = f'<section class="section" aria-label="Packages"><div class="container"><ul class="grid grid-2 pkg-grid" role="list">{"".join(cards)}</ul></div></section>'
+    how = [("Scoping call", "<p>Thirty minutes to understand the problem, your tools and your data. If a package fits, we say which one.</p>", None),
+           ("Written outline", "<p>You get the scope, timeline and fixed price in writing. Nothing starts until you agree to it.</p>", None),
+           ("Delivery", "<p>Weekly written updates and something you can review at every step.</p>", None),
+           ("Handover", "<p>Code, accounts and documentation are yours, followed by the support period the package includes.</p>", None)]
+    how_html = (f'<section class="section section-alt" aria-labelledby="how-title"><div class="container">'
+                f'{section_head("How a package works", "Process", hid="how-title")}<div class="steps">{card_grid(how, 4, numbered=True, cls="card-rule")}</div></div></section>')
+    zones = [(z, f"<p>{inline(t)}</p>", None) for z, t in ZONES]
+    zone_html = (f'<section class="section" aria-labelledby="zones-title"><div class="container">'
+                 f'{section_head("Working with teams outside India", "Time zones", "We are in Hyderabad (UTC+5:30). Everything runs remotely, in English.", hid="zones-title")}'
+                 f'{card_grid(zones, 3, cls="card-rule")}</div></section>')
+    fq = {"h2": "Questions about packages", "blocks": []}
+    for q, a in PKG_FAQ:
+        fq["blocks"] += [("h3", q), ("p", a)]
+    close = {"h2": "Not sure which package fits? Tell us the problem and we will suggest one.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our services", "/services/")])]}
+    main = (page_hero("Packages", "Fixed-scope packages", ["Six ways to start working with us. Each has a set scope and timeline, and a fixed price we agree with you in writing before work begins."],
+                      ["[Home](https://www.jpandcotech.com/)", "Packages"])
+            + grid + how_html + zone_html + faq(fq, alt=True) + cta_section(close))
+    return doc("packages/index.html", "/packages/", main)
+
+
+def guides_hub():
+    items = [(t, f"<p>{inline(d)}</p>", ("Read the guide", f"/guides/{s}/", f": {t}")) for s, _, t, d in GUIDES]
+    main = (page_hero("Guides", "Guides for buyers", ["Plain answers to the questions businesses ask before hiring for AI automation, product design or software development."],
+                      ["[Home](https://www.jpandcotech.com/)", "Guides"])
+            + f'<section class="section" aria-label="Guides"><div class="container">{card_grid(items, 2)}</div></section>'
+            + cta_section({"h2": "Have a question these do not answer? Ask us directly.", "blocks": [("links", [("Book a scoping call", "/contact/")])]}))
+    return doc("guides/index.html", "", main)
+
+
+def guide_page(s, src, title):
+    crumbs = ["[Home](https://www.jpandcotech.com/)", "[Guides](https://www.jpandcotech.com/guides/)", title]
+    close = cta_section({"h2": "Want a second opinion on your project? Book a scoping call.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our packages", "/packages/")])]})
+    return legal(src, f"guides/{s}/index.html", title, eb="Guide", eff="Updated 3 December 2026 · By Lakshmi Narayana (Ram)", crumbs=crumbs, after=close)
+
+
+PAGES = {
+    "index.html": home,
+    "services/index.html": services_hub,
+    "approach/index.html": approach,
+    "about/index.html": about,
+    "contact/index.html": contact,
+    "privacy/index.html": lambda: legal("privacy", "privacy/index.html", "Privacy policy"),
+    "terms/index.html": lambda: legal("terms", "terms/index.html", "Terms of service"),
+    "404.html": not_found,
+    "packages/index.html": packages_page,
+    "guides/index.html": guides_hub,
+    "checklist/index.html": checklist_page,
+}
+for n, (s, name) in enumerate(SERVICES, 1):
+    PAGES[f"services/{s}/index.html"] = (lambda s=s, n=n, name=name: service_page(s, n, name))
+for s, src, t, d in GUIDES:
+    PAGES[f"guides/{s}/index.html"] = (lambda s=s, src=src, t=t: guide_page(s, src, t))
+
+if __name__ == "__main__":
+    built = {path: fn() for path, fn in PAGES.items()}
+    for path, out in built.items():
+        (SITE / path).write_text(out, encoding="utf-8")
+        print("wrote", path, len(out))
