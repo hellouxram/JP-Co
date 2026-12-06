@@ -18,7 +18,7 @@ For a small business, one well-scoped AI workflow usually costs between $2,500 a
 
 If you want an agency to keep it running and add to it, small-business retainers commonly sit between $500 and $2,500 a month ([MarioAI, 2026](https://www.marioai.co/blog/ai-automation-pricing-2026)).
 
-The tools underneath are usually cheap. Automation platforms such as Zapier, Make and n8n often cost $20 to $100 a month for small workloads ([AIDev, 2026](https://aidev.com/guides/how-much-does-ai-cost-for-a-small-business)).
+The tools underneath usually cost little. Automation platforms such as Zapier, Make and n8n often cost $20 to $100 a month for small workloads ([AIDev, 2026](https://aidev.com/guides/how-much-does-ai-cost-for-a-small-business)).
 
 Rates also depend on where the team is. Clutch's 2026 pricing data puts most software firms in India at $25 to $49 an hour, against $50 to $99 for firms in the US ([Clutch](https://clutch.co/developers/pricing)).
 

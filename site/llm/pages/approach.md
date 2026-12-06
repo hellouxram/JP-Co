@@ -63,7 +63,7 @@ Designs often change after feedback. Changing a design costs far less than chang
 
 ### Build
 
-Develop in small, reviewable increments so progress is visible and course corrections are cheap.
+Develop in small, reviewable increments so you can see progress and adjust course early.
 
 ### What happens
 
