@@ -300,7 +300,7 @@ def page_hero(eb, h1, lead, crumbs=None):
         bc = f'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>{"".join(lis)}</ol></nav>'
     leads = "".join(f'<p class="hero-lead enter enter-3">{inline(x)}</p>' for x in lead)
     return f"""<section class="page-hero on-dark" aria-labelledby="page-title">
-        <picture><source srcset="/assets/hero/jp-co-hero-wave-poster.webp" type="image/webp" /><img class="hero-media" src="/assets/hero/JP_Co_Hero_Wave_Poster.png" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
+        <picture><source srcset="/assets/hero/jp-co-hero-wave-poster.webp" type="image/webp" /><img class="hero-media" src="/assets/hero/jp-co-hero-wave-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
         <div class="container page-hero-content">
           {bc}<p class="eyebrow enter">{html.escape(eb)}</p>
           <h1 id="page-title" class="enter enter-2">{inline(h1)}</h1>
@@ -518,7 +518,7 @@ def home():
     questions = S["Questions about JP & Co."]
     close = p["sections"][-1]
     hero = f"""<section class="hero on-dark" aria-labelledby="hero-title">
-        <picture><source srcset="/assets/hero/jp-co-hero-wave-poster.webp" type="image/webp" /><img class="hero-media" src="/assets/hero/JP_Co_Hero_Wave_Poster.png" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
+        <picture><source srcset="/assets/hero/jp-co-hero-wave-poster.webp" type="image/webp" /><img class="hero-media" src="/assets/hero/jp-co-hero-wave-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
         <video id="hero-video" class="hero-media" aria-hidden="true" hidden muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-1080p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
