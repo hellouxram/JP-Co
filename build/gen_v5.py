@@ -754,8 +754,7 @@ def contact():
         return (f'<div class="field"><label for="contact-{name}">{label}<span class="opt">(optional)</span></label>'
                 f'<select id="contact-{name}" name="{name}"><option value="" selected>Select</option>{o}</select></div>')
     qual = ('<div class="form-row">' + sel("region", "Where are you based?", ["United States or Canada", "United Kingdom", "Europe", "Middle East", "India", "Somewhere else"])
-            + sel("timeline", "When do you want to start?", ["Within a month", "In 1 to 3 months", "Later", "Not sure yet"]) + '</div>'
-            + '<div class="form-row">' + sel("budget", "Budget range (USD)", ["Under $5,000", "$5,000 to $15,000", "$15,000 to $50,000", "Over $50,000", "Not sure yet"]) + '<div></div></div>')
+            + sel("timeline", "When do you want to start?", ["Within a month", "In 1 to 3 months", "Later", "Not sure yet"]) + '</div>')
     req = '<span class="req" aria-hidden="true">*</span>'
     form = f"""<div class="form-card">
             {eyebrow("Enquiry")}<h2 id="form-title" style="font-size:clamp(1.75rem,2.6vw,2.25rem);margin-bottom:28px">Tell us about your project</h2>

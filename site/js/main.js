@@ -145,7 +145,7 @@
       'mvp-build': 'MVP Build',
     };
     var ORDER = ['name', 'email', 'business', 'projectType', 'details'];
-    var EXTRA = ['region', 'timeline', 'budget'];
+    var EXTRA = ['region', 'timeline'];
     var field = function (n) { return document.getElementById('contact-' + n); };
     var status = form.querySelector('.status');
     var submit = form.querySelector('button[type="submit"]');
@@ -287,7 +287,6 @@
           details: v.details.trim(),
           region: v.region,
           timeline: v.timeline,
-          budget: v.budget,
           _subject: 'New enquiry via website: ' + v.projectType,
           _gotcha: v.hpField,
         }),
