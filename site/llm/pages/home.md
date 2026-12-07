@@ -194,7 +194,7 @@ Share feedback from the people using it. Then we go back to Discover for the nex
 
 What stays the same at every step:
 
-- Estimates after discovery: you get a price once we understand the problem, not before.
+- A fixed price before work starts: we agree it in writing after the scoping call. Larger custom builds get it after discovery.
 - Nothing moves on without you: each step ends with something you approve before the next begins.
 - Changes agreed in writing: if scope, time or budget needs to change, we agree it first.
 

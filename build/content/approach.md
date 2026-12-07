@@ -1,6 +1,6 @@
 # Our four-step project process
 
-Every step ends with an output you can review. We give estimates after discovery, once we understand the problem.
+Every step ends with an output you can review. Packages get a fixed price after a short scoping call. Larger custom projects get theirs after discovery, once we understand the problem.
 
 ## The four steps and what each one produces
 
@@ -89,9 +89,9 @@ Real use shows problems that testing misses, so we plan time for fixes after lau
 
 We agree the problem, scope and success criteria in writing before anything is built.
 
-### Estimates after discovery
+### A fixed price, agreed in writing
 
-Estimates come after discovery, and we flag changes as soon as we see them.
+Packages are priced after a scoping call and custom projects after discovery. Either way, the price is in writing before work starts, and we flag changes as soon as we see them.
 
 ### Small, visible steps
 

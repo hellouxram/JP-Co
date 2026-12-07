@@ -471,7 +471,7 @@ def products_section():
 
 # ------------------------------------------------------------------ pages
 PROMISES = [
-    ("Estimates after discovery", "You get a price once we understand the problem, not before."),
+    ("A fixed price before work starts", "We agree it in writing after the scoping call. Larger custom builds get it after discovery."),
     ("Nothing moves on without you", "Each step ends with something you approve before the next begins."),
     ("Changes agreed in writing", "If scope, time or budget needs to change, we agree it first."),
 ]
