@@ -1,6 +1,6 @@
 # Founder-led technology company in Hyderabad
 
-JP & Co. Technologies was founded by Lakshmi Narayana (Ram), a product designer who also builds React prototypes and directs AI agents. The company works on AI workflow automation, product design and software, and plans to build its own B2B SaaS products later.
+JP & Co. Technologies helps businesses with AI workflow automation, product design and software. The company is led by its founder, Lakshmi Narayana (Ram).
 
 ## Build useful software and be clear about its limits.
 
@@ -12,37 +12,17 @@ Lakshmi Narayana (Ram)
 
 CEO & Founder
 
-Product designer · AI, SaaS & B2B products
+Product design · AI · SaaS
 
 [info@jpandcotech.com](mailto:info@jpandcotech.com)
 
-[Portfolio: hellouxram.com](https://hellouxram.com/) · [LinkedIn: in/uxram](https://www.linkedin.com/in/uxram)
+[LinkedIn: in/uxram](https://www.linkedin.com/in/uxram)
 
-## Lakshmi Narayana (Ram), founder
+## About the founder
 
-Ram has spent three years designing B2C, B2B and SaaS products. Most of his recent work is AI software, where people and AI agents work side by side.
+Ram is a product designer who works on B2B and SaaS products, mostly AI software where people and AI agents work side by side.
 
-Today he designs AI automation that handles timetabling, course bidding, student exchanges and placements for business schools. Before that, he designed generative AI teammates that join video calls to interview candidates, coach sales teams and write meeting notes. His earlier work was on consumer apps for news and online shopping.
-
-He works end to end: user research, wireframes, usability testing and high-fidelity prototypes built in React, plus setting up and directing AI agents. He studied Computer Science at IIIT RGUKT Nuzvid and holds the Google UX Design certificate from Coursera. JP & Co. offers that mix of design, engineering and AI directly to businesses.
-
-**Now**
-
-Product designer, AI automation for business schools (B2B SaaS) · Since November 2025
-
-**Previously**
-
-Product designer, generative AI teammates for enterprise teams · February 2024 – September 2025
-
-**Earlier**
-
-Product designer, personalised news app · 3-month project
-
-**Earlier**
-
-UX designer, shopping app for iOS and Android · 6-week project
-
-See his case studies at [hellouxram.com](https://hellouxram.com/).
+He works end to end, from research and wireframes to usability testing and working prototypes in React. JP & Co. brings that mix of design, engineering and AI directly to businesses.
 
 ## Six design principles
 
@@ -76,7 +56,7 @@ Plan for the moments when AI or software gets it wrong, so people can notice and
 
 Today, JP & Co. works with businesses on AI and workflow automation, product design, software engineering and product strategy.
 
-Client apps we have built, including Andhrapatham, AP Dandora, GodownWala, Hospital Hub, MeeBuddy, LiveBreak and CareerCova, are live and in use. Over time, we plan to develop proprietary B2B SaaS products, informed by the problems we see in that work.
+Client apps we have built, including Andhrapatham, AP Dandora, GodownWala, Hospital Hub, MeeBuddy, LiveBreak and CareerCova, are live and in use. Over time, we plan to develop our own B2B SaaS products, informed by the problems we see in that work.
 
 ## Company facts
 
@@ -90,45 +70,19 @@ JP & Co. Technologies
 
 **Based in**
 
-Hyderabad, Telangana, India
+Hyderabad, India
 
 **Founder**
 
 Lakshmi Narayana (Ram), CEO & Founder
 
-**Background**
-
-Product designer with three years across B2C, B2B and SaaS, including generative and agentic AI
-
 **Services**
 
 AI & Workflow Automation · Product Design & UX · SaaS & Software Engineering · Product Strategy
 
-**Direction**
-
-Client work today, including live apps for clients; proprietary B2B SaaS products over time
-
 **Contact**
 
 info@jpandcotech.com
-
-## Our values
-
-### Clarity
-
-Plain language, clear scope and decisions that are written down.
-
-### Craft
-
-Careful design and engineering that still works well after launch.
-
-### Integrity
-
-No inflated claims. We say what we can do, and what we cannot.
-
-### Curiosity
-
-We understand the problem before we choose a solution.
 
 ## Built on vision. Driven by innovation.
 

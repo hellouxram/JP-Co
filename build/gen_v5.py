@@ -676,13 +676,12 @@ def approach():
 
 def about():
     p = parse("about")
-    mission, founder, principles, direction, facts, values, close = p["sections"]
+    mission, founder, principles, direction, facts, close = p["sections"]
     mp = paras(mission["blocks"])[0]
     card = ('<aside class="person-card on-dark" aria-label="Leadership">'
             '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" /></picture>'
-            '<p class="eyebrow">Leadership</p><h3>Lakshmi Narayana (Ram)</h3><p>CEO &amp; Founder</p><p>Product designer · AI, SaaS &amp; B2B products</p><ul>'
+            '<p class="eyebrow">Leadership</p><h3>Lakshmi Narayana (Ram)</h3><p>CEO &amp; Founder</p><p>Product design · AI · SaaS</p><ul>'
             '<li><a href="mailto:info@jpandcotech.com">info@jpandcotech.com</a></li>'
-            '<li><a href="https://hellouxram.com/" target="_blank" rel="noopener noreferrer">Portfolio: hellouxram.com<span class="visually-hidden"> (opens in a new tab)</span></a></li>'
             '<li><a href="https://www.linkedin.com/in/uxram" target="_blank" rel="noopener noreferrer">LinkedIn: in/uxram<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></aside>')
     mission_html = (f'<section class="section" aria-labelledby="mission-title"><div class="container split">'
                     f'<div>{eyebrow("Mission")}<h2 id="mission-title">{inline(mission["h2"])}</h2><p class="lead" style="margin-top:20px">{inline(mp)}</p></div>{card}</div></section>')
@@ -704,8 +703,9 @@ def about():
                     f'<div class="sticky">{eyebrow("The founder")}<h2 id="founder-title">{inline(founder["h2"])}</h2>'
                     f'</div>'
                     f'<div><div class="prose">{"".join(f"<p>{inline(x)}</p>" for x in bio_main)}</div>'
-                    f'<dl class="facts" style="margin-top:36px">{"".join(tl)}</dl>'
-                    f'<p class="prose muted" style="margin-top:20px">{"".join(inline(x) for x in see)}</p></div></div></section>')
+                    + (f'<dl class="facts" style="margin-top:36px">{"".join(tl)}</dl>' if tl else '')
+                    + (f'<p class="prose muted" style="margin-top:20px">{"".join(inline(x) for x in see)}</p>' if see else '')
+                    + '</div></div></section>')
     pitems = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(principles["blocks"]) if h]
     principles_html = (f'<section class="section band-dark on-dark" aria-labelledby="principles-title"><div class="container">'
                        f'{section_head(principles["h2"], "How we design", paras(principles["blocks"])[0], hid="principles-title")}'
@@ -727,11 +727,8 @@ def about():
         i += 1
     facts_html = (f'<section class="section section-alt" aria-labelledby="facts-title"><div class="container split">'
                   f'<div>{eyebrow("At a glance")}<h2 id="facts-title">{inline(facts["h2"])}</h2></div><dl class="facts">{"".join(rows)}</dl></div></section>')
-    vitems = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(values["blocks"]) if h]
-    values_html = (f'<section class="section" aria-labelledby="values-title"><div class="container">'
-                   f'{section_head(values["h2"], "Values", hid="values-title")}{card_grid(vitems, 4, cls="card-rule")}</div></section>')
     main = (page_hero("About", p["h1"], p["lead"]) + mission_html + founder_html + principles_html + direction_html
-            + facts_html + values_html + cta_section(close))
+            + facts_html + cta_section(close))
     return doc("about/index.html", "/about/", main)
 
 

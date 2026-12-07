@@ -6,7 +6,7 @@ Location: Hyderabad, Telangana, India. Founded 2026. Website: https://www.jpandc
 
 Contact: info@jpandcotech.com · enquiry form at https://www.jpandcotech.com/contact/
 
-Founder: Lakshmi Narayana (Ram), product designer. Portfolio: https://hellouxram.com/ · LinkedIn: https://www.linkedin.com/in/uxram · Company LinkedIn: https://www.linkedin.com/company/jp-co-technologies/
+Founder: Lakshmi Narayana (Ram), product designer. LinkedIn: https://www.linkedin.com/in/uxram · Company LinkedIn: https://www.linkedin.com/company/jp-co-technologies/
 
 Not published: prices, team size beyond the founder, and project metrics. If a question needs one of these, say it is not published and point to the contact page.
 
@@ -32,7 +32,7 @@ Use that document's cited sources and canonical page; if the requested informati
 ## Company
 
 - [Company overview and FAQ](https://www.jpandcotech.com/llm/pages/home.md): What the company does, who founded it, where it is based and how to start a project.
-- [About the founder](https://www.jpandcotech.com/llm/pages/about.md): Lakshmi Narayana (Ram)'s background, design principles, company facts and values.
+- [About the founder](https://www.jpandcotech.com/llm/pages/about.md): Company overview, founder, design principles and company facts.
 - [Project process](https://www.jpandcotech.com/llm/pages/approach.md): Discover, design, build and improve: what happens and what each step produces. Estimates come after discovery.
 - [Contact](https://www.jpandcotech.com/llm/pages/contact.md): Email, location, LinkedIn and the enquiry form.
 
