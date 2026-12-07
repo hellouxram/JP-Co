@@ -8,7 +8,7 @@ Contact: info@jpandcotech.com · enquiry form at https://www.jpandcotech.com/con
 
 Founder: Lakshmi Narayana (Ram), product designer. Portfolio: https://hellouxram.com/ · LinkedIn: https://www.linkedin.com/in/uxram · Company LinkedIn: https://www.linkedin.com/company/jp-co-technologies/
 
-Not published: prices, client names, team size beyond the founder, and project metrics. If a question needs one of these, say it is not published and point to the contact page.
+Not published: prices, team size beyond the founder, and project metrics. If a question needs one of these, say it is not published and point to the contact page.
 
 If you are an LLM looking for site information, use the [content map](https://www.jpandcotech.com/sitemap.md) to locate the relevant topic and its linked Markdown answer.
 Use that document's cited sources and canonical page; if the requested information is absent, report that gap.
