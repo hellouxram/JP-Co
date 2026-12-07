@@ -909,8 +909,15 @@ for n, (s, name) in enumerate(SERVICES, 1):
 for s, src, t, d in GUIDES:
     PAGES[f"guides/{s}/index.html"] = (lambda s=s, src=src, t=t: guide_page(s, src, t))
 
+def keep_brand_together(page):
+    """Stop "JP & Co." from breaking across lines inside headings."""
+    def fix(m):
+        return m.group(0).replace("JP &amp; Co.", "JP&nbsp;&amp;&nbsp;Co.")
+    return re.sub(r"<h[1-3][\s>].*?</h[1-3]>", fix, page, flags=re.S)
+
+
 if __name__ == "__main__":
-    built = {path: fn() for path, fn in PAGES.items()}
+    built = {path: keep_brand_together(fn()) for path, fn in PAGES.items()}
     for path, out in built.items():
         (SITE / path).write_text(out, encoding="utf-8")
         print("wrote", path, len(out))
