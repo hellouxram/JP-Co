@@ -37,4 +37,4 @@ G=[("ai-automation-cost","AI Workflow Automation Cost in 2026: What Small Busine
 for s,t,d,h1 in G:
     url=f'/guides/{s}/'
     seed(f'guides/{s}/index.html',url,t+" | JP & Co.",d,[webpage(url,t,d),crumbs(("Home","/"),("Guides","/guides/"),(h1,url)),
-      {"@type":"Article","@id":O+url+"#article","headline":h1,"description":d,"author":FOUNDER,"publisher":ORG,"datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"en-IN","mainEntityOfPage":{"@id":O+url+"#webpage"},"image":O+"/og-image-1200x630.png"}],"article")
+      {"@type":"Article","@id":O+url+"#article","headline":h1,"description":d,"author":FOUNDER,"publisher":ORG,"datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"en-IN","mainEntityOfPage":{"@id":O+url+"#webpage"},"image":O+"/og-image-1200x630.jpg"}],"article")
